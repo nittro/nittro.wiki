@@ -101,3 +101,56 @@ _context.mixin(Person, {
 superJoe.setAge(27);
 console.log(superJoe.getAge()); // 27
 ```
+
+### Namespace management
+The _context utility provides an internal namespace structure and a couple of tools to manage this structure and make use of it. Internally, namespaces are just plain objects.
+
+#### _context.register(constructor, name)
+Registers the class specified by the 'constructor' argument under 'name'. 'name' can either be a fully qualified namespace name using the dot notation you'd use to access objects and properties in JavaScript regularly, or it can be just a name without a namespace specification, in which case _context registers the class in the current namespace (more on that later). Example:
+
+```js
+_context.register(Person, 'DataStructures.Person');
+_context.register(SuperHero, 'DataStructures.SuperHero');
+```
+
+#### _context.lookup(className)
+Retrieves the class specified by 'className'. 'className' must always be a fully qualified namespace name, the current namespace isn't taken into consideration. Example:
+
+```js
+var Person = _context.lookup('DataStructures.Person');
+var joe = new Person(Person.GENDER_MALE, 'Joe Black');
+```
+
+#### _context.lookupClass(obj)
+Retrieves the class name of the specified constructor or instance, if it was previously registered using _context.register(). Example:
+
+```js
+console.log(_context.lookupClass(Person));  // 'DataStructures.Person'
+console.log(_context.lookupClass(superJoe); // 'DataStructures.Superhero'
+```
+
+#### _context.invoke([namespace, ]callback[, imports])
+Invokes 'callback' setting 'this' to the given 'namespace' (default is global, or top level, namespace), injecting callback's arguments with classes specified in the 'imports' argument or the given namespace or the top level namespace. Example:
+
+```js
+_context.invoke(function(Superhero) {
+    var joe = new Superhero('male', 'Joe Black', 'make deadly serious faces');
+
+    // 'this' is the global namespace, meaning we can access namespaced
+    // classes like this:
+    console.log(this.DataStructures.Person.GENDER_MALE); // 'male'
+
+}, {
+    Superhero: 'DataStructures.Superhero'
+});
+
+// By invoking the callback in an appropriate namespace
+// we can omit the imports:
+_context.invoke('DataStructures', function(Superhero) {
+    var joe = new Superhero('male', 'Joe Black', 'make deadly serious faces');
+
+    // 'this' is now set to the 'DataStructures' namespace:
+    console.log(this.Person.GENDER_MALE); // 'male'
+
+});
+```
