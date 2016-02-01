@@ -154,3 +154,31 @@ _context.invoke('DataStructures', function(Superhero) {
 
 });
 ```
+
+### Loading resources
+External resources can be loaded on demand using the _context.load() method.
+
+#### _context.load(url[, url...])
+The _context.load() method takes a list of URLs and loads them using XmlHttpRequest. The URLs may link to JavaScript files or stylesheets. The resources may be loaded in parallel, but they are always executed in the order they were specified.
+
+JavaScript files are executed in the global scope; they are appended as inline scripts at the end of the head element. This is needed to ensure the correct execution order, but also presents several drawbacks:
+ - The executed script doesn't know the URL it was loaded from (because there is no 'src' attribute); some libraries depend on this to determine the location of additional resources, for example tinyMCE. Usually there are ways to set the base URL for such libraries arbitrarily.
+ - Inline scripts may be completely disabled using Content Security Policy headers. If you wish or need to use a Content Security Policy that disables inline scripts then you may need to consider a different way of loading additional resources. The same applies to stylesheets loaded using this method, which are appended to the head element as inline style elements.
+
+You can also specify one or more functions in the argument list. The function will be called in the correct order depending on it's position in the argument list, same as any externally loaded resource would: after all the URLs before it have been loaded and executed and before any that may come after it. The function is passed a single argument: a dequeue callback that should be called when the function wants to signal it is done doing whatever it was doing and the queue can move on to the next item.
+
+The _context.load() method returns a Promise, meaning that you can react to the outcome of the whole queue asynchronously using the then() method.
+
+Example:
+
+```js
+_context.load(
+    '/js/tinymce/tinymce.min.js',
+    function(cb) { tinyMCE.baseURL = '/js/tinymce'; cb(); },
+    '/js/setup-editor.js'
+).then(function() {
+    console.log('tinyMCE is ready');
+}, function() {
+    console.log('tinyMCE failed to load');
+});
+```
