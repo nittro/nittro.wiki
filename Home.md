@@ -5,7 +5,7 @@ Here you can find a more thorough documentation on how NetteJS works and how it 
   * Quick setup
   * Backend considerations
 
-  * _context
+  * [_context](https://github.com/jahudka/nettejs/wiki/_context)
   * _stack
   * Dependency Injection
   * The Page service
