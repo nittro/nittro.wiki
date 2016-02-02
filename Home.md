@@ -7,7 +7,10 @@ Here you can find a more thorough documentation on how NetteJS works and how it 
 
   * [[_context]]
   * _stack
-  * Dependency Injection
+  * [[Dependency Injection & Bootstrap]]
+      * [[Nette.DI.Container|Dependency Injection & Bootstrap#nettedicontainer]]
+      * [[Nette.DI.Context|Dependency Injection & Bootstrap#nettedicontext]]
+      * [[Bootstrap|Dependency Injection & Bootstrap#bootstrap]]
   * The Page service
   * Forms
   * Dialogs
