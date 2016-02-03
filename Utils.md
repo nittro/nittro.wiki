@@ -1,0 +1,49 @@
+NetteJS includes a small set of utility classes to simplify some repeated tasks.
+
+### Utils.HashMap
+The HashMap class provides a functionality similar to PHP arrays. Regular JavaScript arrays can only have numeric indices and JavaScript objects which are often used in place of associative arrays don't guarantee the properties to stay in the same order you set them. Enter HashMap.
+
+#### HashMap([src]) constructor
+Creates a new HashMap. The optional 'src' argument may either be an array, a plain object or another HashMap. If a 'src' argument is passed, a shallow copy is imported, meaning any objects within the 'src' argument are shared between the new HashMap and the original 'src' object.
+
+#### HashMap.length
+Returns, quite predictably, the number of items stored in the HashMap.
+
+#### HashMap.isList()
+Returns true if all items in the HashMap have numeric keys.
+
+#### HashMap.clone([deep])
+Creates a clone of the HashMap. If 'deep' is true, any values which are HashMap instances are also cloned, otherwise they are shared between the original HashMap and the new clone.
+
+#### HashMap.merge(src)
+Merges the 'src' argument into the HashMap. Values from 'src' override values with the same keys in the HashMap.
+
+#### HashMap.append(src)
+Appends the 'src' argument to the HashMap. Values from 'src' with the same non-numeric keys override existing values in the HashMap; values with numeric keys are appended at the end under new keys.
+
+#### HashMap.push(value[, ...])
+Pushes all the arguments onto the end of the HashMap.
+
+#### HashMap.pop()
+Removes the last element from the HashMap and returns it's value. Returns null if the HashMap is empty.
+
+#### HashMap.shift()
+Removes the first element from the HashMap and returns it's value. Returns null if the HashMap is empty.
+
+#### HashMap.unshift(value[, ...])
+Inserts all the arguments at the beginning of the HashMap, shifting the numeric keys of later items.
+
+#### HashMap.slice([from[, to]])
+Returns a new HashMap containing items in the 'from' - 'to' range from the original HashMap. Note that the 'from' and 'to' arguments represent items' positions in the HashMap, not their numeric indices.
+
+#### HashMap.splice([from[, remove[, item[, ...]]]])
+Removes 'remove' items from the HashMap starting at position 'from' (again **not** *index*), optionally inserting new elements at the 'from' position. Numeric indices in the HashMap are not preserved.
+
+#### HashMap.set(key, value), HashMap.get(key[, need]), HashMap.has(key)
+Access methods for individual values in the HashMap. If the HashMap.get() method is called with the 'need' argument set to true, a RangeError is thrown for a non-existent key.
+
+#### HashMap.forEach(callback[, thisArg])
+Loops through the HashMap, calling 'callback' for every value. The callback is passed the current value, the current key and the HashMap itself as arguments. If 'thisArg' is set, the 'this' variable inside the callback will be set to it's value.
+
+#### HashMap.map(callback[, thisArg[, recursive]])
+* TBC *
