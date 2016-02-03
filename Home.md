@@ -14,7 +14,9 @@ Here you can find a more thorough documentation on how NetteJS works and how it 
       * [[Nette.DI.Container|Dependency Injection & Bootstrap#nettedicontainer]]
       * [[Nette.DI.Context|Dependency Injection & Bootstrap#nettedicontext]]
       * [[Bootstrap|Dependency Injection & Bootstrap#bootstrap]]
+  * [[Forms]]
+      * [[Nette.Forms.Locator|Forms#netteformslocator]]
+      * [[Nette.Forms.Form|Forms#netteformsform]]
   * The Page service
-  * Forms
   * Dialogs
   * Flash Messages
