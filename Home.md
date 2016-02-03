@@ -26,6 +26,8 @@ Here you can find a more thorough documentation on how NetteJS works and how it 
       * [[Page transitions|The Page service#page-transitions]]
   * [[Routing]]
   * [[NEON support]]
+  * [[Utils]]
+      * [[HashMap|Utils#utils-hashmap]]
   * [[Custom services]]
   * Dialogs
   * Flash Messages
