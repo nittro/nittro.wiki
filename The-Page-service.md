@@ -52,8 +52,47 @@ di.getService('page').getSnippet('snippet--content')
 
 
 ### Dynamic snippets
-*tomorrow is another beautiful day*
+NetteJS has advanced support for dynamic snippets. Not only can dynamic snippets be added and / or removed to a container, but they can also be sorted using complex sorting criteria.
 
+All dynamic snippet containers at a bare minimum need to have the 'snippet-container' class and the 'data-dynamic-mask' attribute. The dynamic mask is a regexp which should match the dynamic snippet ids. Example:
+```html
+<ul n:snippet="list" class="snippet-container" data-dynamic-mask="snippet--item-\d+">
+    {foreach $items as $item}
+    <li n:snippet="item-$item->id">{$item->name}</li>
+    {/foreach}
+</ul>
+```
+
+More fine-grained control over dynamic snippets is possible using the 'data-dynamic-element' and 'data-dynamic-insert-mode' attributes. The 'data-dynamic-element' attribute specifies what HTML element should the dynamic snippets be, the default being DIV. You can also specify classes that should be added to newly inserted dynamic snippets by appending the classes to the element, separated by dots, for example `data-dynamic-element="li.class1.class2"`. The 'data-dynamic-insert-mode' attribute controls *where* new dynamic snippets would appear in a container. The default value is 'append', which has quite an obvious meaning; you can also specify the similarly reasonable value of 'prepend', or a much less comprehensible (but also a lot more powerful) sort directive.
+
+#### Sorted dynamic snippets
+When appending or prepending new dynamic snippets isn't gonna cut it in your app, you can use the 'sorted' insert mode for a dynamic snippet container. To do that, set the value of the 'data-dynamic-insert-mode' attribute of the container to 'sorted:', followed by one or more sorting rules, separated by a semicolon. A sorting rule consists of a simple selector (in this case you are limited to a single class selector like '.class1'), followed optionally by either an attribute name enclosed in square braces or a dataset field name enclosed in '<' and '>', followed optionally by a space and a directionality keyword ('asc' or 'desc'). A couple of examples:
+
+```
+// Sort by the text content of the first element
+// with the 'surname' class in ascending order,
+// then by the 'value' attribute of the first element
+// with the 'name' class
+data-dynamic-insert-mode="sorted: .surname asc, .name[value] asc"
+
+// Sort by the 'data-timestamp' attribute of the first
+// element with the 'event-date' class in descending order.
+// Except not really by the *attribute*, but by the corresponding
+// dataset field, which has the advantage of being a parsed
+// value - especially handy for sorting by numeric values
+data-dynamic-insert-mode="sorted: .event-date<timestamp> desc"
+```
+
+#### Removing dynamic snippets
+If you need to remove a dynamic snippet when a link is clicked or a form is submitted, you can put the dynamic snippet's ID in the link or form's 'data-dynamic-remove' attribute:
+
+```html
+<li n:snippet="item-$item->id">
+   {$item->name}
+   <a href="remove! $item->id" class="ajax"
+      data-dynamic-remove="{$control->getSnippetId('item-' . $item->id)}">Remove</a>
+</li>
+```
 
 ### Page transitions
 Because loading a page in the background using AJAX looks like nothing's happening to the user, it is a good practice to apply brief animations, or transitions, to the most important parts of the page that are going to be updated. NetteJS gives you the tools to do this easily and consistently and, most importantly, in the part of your code where presentation matters belong: the stylesheets. NetteJS doesn't animate the transitioned elements directly in any way; instead, it just applies a given set of classes in a given order and it is up to you to specify the animations as CSS transitions in your stylesheet. This gives you all the flexibility of CSS while also being considerate of the user experience: CSS transitions are predictable for the browser and therefore the browser can employ optimisation techniques such as hardware acceleration etc.
