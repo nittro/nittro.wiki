@@ -46,4 +46,4 @@ Access methods for individual values in the HashMap. If the HashMap.get() method
 Loops through the HashMap, calling 'callback' for every value. The callback is passed the current value, the current key and the HashMap itself as arguments. If 'thisArg' is set, the 'this' variable inside the callback will be set to it's value.
 
 #### HashMap.map(callback[, thisArg[, recursive]])
-* TBC *
+*TBC*
