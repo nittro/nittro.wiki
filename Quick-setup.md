@@ -1,4 +1,4 @@
-To get up and running with NetteJS in no time, copy the files from the dist/ directory to somewhere within your document root, along with the src/js/bootstrap.js file. Edit the copy of the bootstrap.js file if needed. Then insert NetteJS in the <head> section of your layout template:
+To get up and running with NetteJS in no time, copy the files from the dist/ directory to somewhere within your document root, along with the src/js/bootstrap.js file. Edit the copy of the bootstrap.js file if needed. Then insert NetteJS in the &lt;head&gt; section of your layout template:
 
 ```html
 <link rel="stylesheet" type="text/css" href="path/to/nette.min.css" />
