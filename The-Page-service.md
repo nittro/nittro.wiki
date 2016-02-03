@@ -90,7 +90,9 @@ If you need to remove a dynamic snippet when a link is clicked or a form is subm
 <li n:snippet="item-$item->id">
    {$item->name}
    <a href="remove! $item->id" class="ajax"
-      data-dynamic-remove="{$control->getSnippetId('item-' . $item->id)}">Remove</a>
+      data-dynamic-remove="{$control->getSnippetId('item-' . $item->id)}">
+          Remove
+   </a>
 </li>
 ```
 
