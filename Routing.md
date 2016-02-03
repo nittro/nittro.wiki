@@ -1,0 +1,3 @@
+NetteJS has built-in routing facilities which enable you to automatically trigger code when certain conditions are met. Currently there are two types of routes: DOM routes and URL routes. DOM routes match when an element or elements with a matching ID or class are present in the DOM; URL routes match when the current page URL conforms to a pattern.
+
+This section will probably be expanded pretty soon; right now I'm gonna drink my cold, cold coffee.
