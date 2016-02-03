@@ -17,6 +17,10 @@ Here you can find a more thorough documentation on how NetteJS works and how it 
   * [[Forms]]
       * [[Nette.Forms.Locator|Forms#netteformslocator]]
       * [[Nette.Forms.Form|Forms#netteformsform]]
-  * The Page service
+  * [[The Page service]]
+      * [[AJAX|The Page service#ajax]]
+      * [[Snippet lifecycle|The Page service#snippet-lifecycle]]
+      * [[Dynamic snippets|The Page service#dynamic-snippets]]
+      * [[Page transitions|The Page service#page-transitions]]
   * Dialogs
   * Flash Messages
