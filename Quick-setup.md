@@ -1,7 +1,8 @@
-To get up and running with NetteJS in no time, copy the files from the dist/ directory to somewhere within your document root, along with the src/js/bootstrap.js file. Edit the copy of the bootstrap.js file if needed. Then insert NetteJS in the &lt;head&gt; section of your layout template:
+To get up and running with NetteJS in no time, copy the files from the dist/ directory to somewhere within your document root, along with the src/js/bootstrap.js file. Edit the copy of the bootstrap.js file if needed. Also copy the netteForms.js asset from the Nette/Forms package to somewhere within your document root; in this copy, delete or comment out the call to `global.Nette.initOnLoad()` at the start of the file because NetteJS does that for you automatically and in a better fashion than the netteForms.js script does. Then insert the assets in the &lt;head&gt; section of your layout template:
 
 ```html
 <link rel="stylesheet" type="text/css" href="path/to/nette.min.css" />
+<script type="text/javascript" src="path/to/netteForms.js"></script>
 <script type="text/javascript" src="path/to/nette.min.js" async defer></script>
 <script type="text/javascript" src="path/to/stack.min.js" async defer></script>
 <script type="text/javascript" src="path/to/bootstrap.js" async defer></script>
