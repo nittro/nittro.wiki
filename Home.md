@@ -25,5 +25,6 @@ Here you can find a more thorough documentation on how NetteJS works and how it 
       * [[Snippet lifecycle|The Page service#snippet-lifecycle]]
       * [[Dynamic snippets|The Page service#dynamic-snippets]]
       * [[Page transitions|The Page service#page-transitions]]
+  * [[Custom services]]
   * Dialogs
   * Flash Messages
