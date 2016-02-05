@@ -160,4 +160,5 @@ Simple string formatters. The first argument is the format string; the arguments
  - **`%i`**, **`%d`**: insert as an integer
  - **`%f`**: insert as a float; optionally a precision can be specified using '%.*N*f', where *N* is the number of decimal digits
  - **`%a`**: insert a plain array, separating elements by `', '`; you can specify different separators using `%[x:y]a`, which would place 'x' between any items except the last two, which would be separated by 'y' - for example [1, 2, 3, 4] formatted with `%[, : and ]a`, would result in '1, 2, 3 and 4'.
+
 You can also use numbered arguments, again similarly to PHP: simply follow the '%' symbol with a number, then the '$' sign and then the rest of the format modifier, for example `%2$d` or `%4$.3f`.
