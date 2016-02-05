@@ -28,6 +28,7 @@ Here you can find a more thorough documentation on how NetteJS works and how it 
   * [[NEON support]]
   * [[Utils]]
       * [[HashMap|Utils#utilshashmap]]
+      * [[Url|Utils#utilsurl]]
   * [[Custom services]]
   * Dialogs
   * Flash Messages
