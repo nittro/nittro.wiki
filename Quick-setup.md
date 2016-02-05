@@ -4,7 +4,7 @@ To get up and running with NetteJS in no time, copy the files from the dist/ dir
 <link rel="stylesheet" type="text/css" href="path/to/nette.min.css" />
 <script type="text/javascript" src="path/to/netteForms.js"></script>
 <script type="text/javascript" src="path/to/nette.min.js" async defer></script>
-<script type="text/javascript" src="path/to/stack.min.js" async defer></script>
+<script type="text/javascript" src="path/to/stack-async.min.js" async defer></script>
 <script type="text/javascript" src="path/to/bootstrap.js" async defer></script>
 ```
 
