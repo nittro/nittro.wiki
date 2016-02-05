@@ -55,16 +55,16 @@ Exactly like HashMap.map(), except the HashMap isn't copied and instead it is pr
 Returns the first item from the HashMap for which 'predicate' returns true. The 'predicate' is passed the current value, the current key and the HashMap itself. If 'thisArg' is specified, 'this' inside the 'predicate' is set to that value.
 
 #### HashMap.findKey(predicate[, thisArg])
-Returns the key of the first item from the HashMap for which 'predicate' returns true. The 'predicate' is passed the current value, the current key and the HashMap itself. If 'thisArg' is specified, 'this' inside the 'predicate' is set to that value.
+Returns the key of the first item from the HashMap for which 'predicate' returns true. 'predicate' is passed the current value, the current key and the HashMap itself. If 'thisArg' is specified, 'this' inside 'predicate' is set to that value.
 
 #### HashMap.some(predicate[, thisArg])
-Returns true if the 'predicate' returns true for at least one item in the HashMap. The 'predicate' is passed the current value, the current key and the HashMap itself. If 'thisArg' is specified, 'this' inside the 'predicate' is set to that value.
+Returns true if 'predicate' returns true for at least one item in the HashMap. 'predicate' is passed the current value, the current key and the HashMap itself. If 'thisArg' is specified, 'this' inside 'predicate' is set to that value.
 
 #### HashMap.all(predicate[, thisArg])
-Returns true if the 'predicate' doesn't return false for any item in the HashMap. The 'predicate' is passed the current value, the current key and the HashMap itself. If 'thisArg' is specified, 'this' inside the 'predicate' is set to that value.
+Returns true if 'predicate' doesn't return false for any item in the HashMap. 'predicate' is passed the current value, the current key and the HashMap itself. If 'thisArg' is specified, 'this' inside 'predicate' is set to that value.
 
 #### HashMap.filter(predicate[, thisArg])
-Returns a new HashMap containing only values for which 'predicate' returns a truthy value. If 'thisArg' is specified, 'this' inside the 'predicate' is set to that value.
+Returns a new HashMap containing only values for which 'predicate' returns a truthy value. If 'thisArg' is specified, 'this' inside 'predicate' is set to that value.
 
 #### HashMap.exportData()
 Exports data from the HashMap as a plain object (or a plain array if the HashMap is a list). Works recursively: if an item in the HashMap is itself a HashMap, it is exported as well.
