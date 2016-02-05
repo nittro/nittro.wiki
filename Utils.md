@@ -149,4 +149,15 @@ That means, for example, that any value returned by Url.compare() that is less t
 
 
 ### Utils.Strings
-*next*
+The Utils.Strings class can do some magic on strings.
+
+#### Strings.toString(value)
+Converts value to a primitive string.
+
+#### Strings.sprintf(format, arg[, ...]), Strings.vsprintf(format, args)
+Simple string formatters. The first argument is the format string; the arguments are either passed inline in the case of Strings.sprintf(), or as an array with Strings.vsprintf(). It really works similarly to PHP's sprintf() and vsprintf() functions, though a little limited. Supported format modifiers are:
+ - **`%s`**: insert as a string
+ - **`%i`**, **`%d`**: insert as an integer
+ - **`%f`**: insert as a float; optionally a precision can be specified using '%.*N*f', where *N* is the number of decimal digits
+ - **`%a`**: insert a plain array, separating elements by `', '`; you can specify different separators using `%[x:y]a`, which would place 'x' between any items except the last two, which would be separated by 'y' - for example [1, 2, 3, 4] formatted with `%[, : and ]a`, would result in '1, 2, 3 and 4'.
+You can also use numbered arguments, again similarly to PHP: simply follow the '%' symbol with a number, then the '$' sign and then the rest of the format modifier, for example `%2$d` or `%4$.3f`.
