@@ -256,8 +256,8 @@ Examples:
 ```js
 var dt = DateTime.from('2016-02-05 20:00:00');
 dt.modify('yesterday noon + 3 hours'); // '2016-02-04 15:00:00'
-dt.modify('tomorrow at midnight'); // '2016-02-06 00:00:00'
-dt.modify('+5 hours -10 minutes +725 seconds'); // '2016-02-06 05:02:05'
+dt.modify('tomorrow at midnight'); // '2016-02-05 00:00:00'
+dt.modify('+5 hours -10 minutes +725 seconds'); // '2016-02-05 05:02:05'
 dt.modify('now'); // who the hell knows? try looking in your screen corners :P
 dt.modify('today at 3:00pm'); // that's 15:00 on the don't-knowth of Don't-care
 ```
