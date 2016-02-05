@@ -29,6 +29,7 @@ Here you can find a more thorough documentation on how NetteJS works and how it 
   * [[Utils]]
       * [[HashMap|Utils#utilshashmap]]
       * [[Url|Utils#utilsurl]]
+      * [[Strings|Utils#utilsstrings]]
   * [[Custom services]]
   * Dialogs
   * Flash Messages
