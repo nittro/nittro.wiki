@@ -28,7 +28,7 @@ Pushes all the arguments onto the end of the HashMap.
 Removes the last element from the HashMap and returns its value. Returns null if the HashMap is empty.
 
 #### HashMap.shift()
-Removes the first element from the HashMap and returns its value. Returns null if the HashMap is empty.
+Removes the first element from the HashMap and returns its value. Returns null if the HashMap is empty. If the first entry was stored under a numeric key, all remaining numeric keys are shifted to the left.
 
 #### HashMap.unshift(value[, ...])
 Inserts all the arguments at the beginning of the HashMap, shifting the numeric keys of later items.
