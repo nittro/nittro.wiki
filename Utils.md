@@ -25,10 +25,10 @@ Appends the 'src' argument to the HashMap. Values from 'src' with the same non-n
 Pushes all the arguments onto the end of the HashMap.
 
 #### HashMap.pop()
-Removes the last element from the HashMap and returns it's value. Returns null if the HashMap is empty.
+Removes the last element from the HashMap and returns its value. Returns null if the HashMap is empty.
 
 #### HashMap.shift()
-Removes the first element from the HashMap and returns it's value. Returns null if the HashMap is empty.
+Removes the first element from the HashMap and returns its value. Returns null if the HashMap is empty.
 
 #### HashMap.unshift(value[, ...])
 Inserts all the arguments at the beginning of the HashMap, shifting the numeric keys of later items.
@@ -43,7 +43,10 @@ Removes 'remove' items from the HashMap starting at position 'from' (again **not
 Access methods for individual values in the HashMap. If the HashMap.get() method is called with the 'need' argument set to true, a RangeError is thrown for a non-existent key.
 
 #### HashMap.forEach(callback[, thisArg])
-Loops through the HashMap, calling 'callback' for every value. The callback is passed the current value, the current key and the HashMap itself as arguments. If 'thisArg' is set, the 'this' variable inside the callback will be set to it's value.
+Loops through the HashMap, calling 'callback' for every value. The callback is passed the current value, the current key and the HashMap itself as arguments. If 'thisArg' is set, the 'this' variable inside the callback will be set to its value.
 
-#### HashMap.map(callback[, thisArg[, recursive]])
-*TBC*
+#### HashMap.map(callback[, recursive[, thisArg]])
+Returns a copy of the HashMap, passing each item in the new copy through 'callback'. If 'recursive' is set to true, each item of the HashMap which is also a HashMap is subjected to the same procedure instead of being passed to the callback as a whole. The callback is passed the current value, the current key and the HashMap itself as arguments. If 'thisArg' is set, the 'this' variable inside the callback will be set to its value.
+
+#### HashMap.walk(callback[, recursive[, thisArg]])
+Exactly like HashMap.map(), except the HashMap isn't copied and instead it is processed in-place.
