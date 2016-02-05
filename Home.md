@@ -11,7 +11,7 @@ Here you can find a more thorough documentation on how NetteJS works and how it 
       * [[OOP|_context#oop]]
       * [[Namespace management|_context#namespace-management]]
       * [[Loading resources|_context#loading-resources]]
-  * _stack
+  * [[_stack]]
   * [[Dependency Injection & Bootstrap]]
       * [[Nette.DI.Container|Dependency Injection & Bootstrap#nettedicontainer]]
       * [[Nette.DI.Context|Dependency Injection & Bootstrap#nettedicontext]]
