@@ -4,6 +4,12 @@ NetteJS is written to make things *easier* for you as a developer, not harder. T
 
 NetteJS loads any local redirects using AJAX. If you want to prevent this behaviour for some reason, you can send the 'allowAjax' flag set to false in the payload and a full redirect will occur instead.
 
+A different scenario may be if you want to perform a so-called 'POST-GET' redirect: a form has been submitted, you've performed the requested backend operations and now, to prevent the user from resending the form by refreshing his or her browser window, you need to redirect the user to a new page. With an AJAX-driven website, you don't, strictly speaking, need to exactly do that. What you need to do is make the browser *think* it ended up on the page you'd have redirected to, and you don't need an actual redirect to do that. You can just send a 'postGet' = true flag in your payload along with an 'url' field set to the URL that you'd like to redirect to and NetteJS will push *this* URL onto the browser history stack instead of the original URL the form submitted to. 
+
+The nice thing about this is that the request can finish processing normally - you can add 'postGet' = true and 'url' = $presenter->link('this') to the payload and continue invalidating snippets and preparing templates to render. Not only this means saving one whole roundtrip from the client to the server, but it's also useful because you don't need to remember until the next request just what you need to redraw because in the *first* request you already know.
+
+Consider adding a new entry to a list of comments: you have just saved the new comment to the database and normally you would redirect the user to a new page, which would pretty much result in a large part of the page being resent to the browser and rerendered. Instead you can make your comments be dynamic snippets, and after the new comment has been saved, you can just do `$this->payload->postGet = true;` and `$this->payload->url = $this->link('this');` in your presenter, then assign the newly created comment to your template (and don't load the whole list of comments so that the only dynamic snippet that gets rendered is the new comment) and tell the component which renders the comment list to redraw the list - Nette will render only the one dynamic snippet and send it to the browser along with the 'postGet' flag and the 'url' in your payload and NetteJS will do the rest! How neat is that?
+
 
 ### Snippet invalidation
 
