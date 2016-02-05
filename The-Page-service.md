@@ -7,7 +7,7 @@ All links and forms with the HTML class 'ajax' are, when clicked / submitted, di
 Loads the specified URL using AJAX; the default method is GET. Processes the result as if the AJAX request was triggered by clicking a link or submitting a form. This is useful if you want to manually load a page from within a script. Returns a Promise.
 
 #### Page.openLink(link[, evt])
-Opens a HTML link's href as if it were clicked. If the optional 'evt' argument is passed along with the link element, it's preventDefault() method is called when the request is dispatched. Returns a Promise.
+Opens a HTML link's href as if it were clicked. If the optional 'evt' argument is passed along with the link element, its preventDefault() method is called when the request is dispatched. Returns a Promise.
 
 #### Page.sendForm(form[, evt])
 Just like Page.openLink(), except for forms. If the request succeeds, the form is reset. Returns a Promise.
@@ -99,7 +99,7 @@ If you need to remove a dynamic snippet when a link is clicked or a form is subm
 ### Page transitions
 Because loading a page in the background using AJAX looks like nothing's happening to the user, it is a good practice to apply brief animations, or transitions, to the most important parts of the page that are going to be updated. NetteJS gives you the tools to do this easily and consistently and, most importantly, in the part of your code where presentation matters belong: the stylesheets. NetteJS doesn't animate the transitioned elements directly in any way; instead, it just applies a given set of classes in a given order and it is up to you to specify the animations as CSS transitions in your stylesheet. This gives you all the flexibility of CSS while also being considerate of the user experience: CSS transitions are predictable for the browser and therefore the browser can employ optimisation techniques such as hardware acceleration etc.
 
-To specify which elements should transition when a link is clicked or a form is submitted you can use the 'data-transition' attribute. It's value should be one or more comma-separated simple selectors targeting the elements you'd like to transition. "Simple selector" in this case means that the selector can only be a single ID or class selector - so you can only use things like '#snippet--content' or '.content-snippet', not advanced stuff like '#snippet-content > div + section.content'.
+To specify which elements should transition when a link is clicked or a form is submitted you can use the 'data-transition' attribute. Its value should be one or more comma-separated simple selectors targeting the elements you'd like to transition. "Simple selector" in this case means that the selector can only be a single ID or class selector - so you can only use things like '#snippet--content' or '.content-snippet', not advanced stuff like '#snippet-content > div + section.content'.
 
 The three phases of navigating from page to page are as follows:
  - **The 'out' phase**: The AJAX request is sent and the classes 'transition-out' and 'transition-active' are added to all the transitioning elements.
