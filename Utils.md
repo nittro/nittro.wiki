@@ -71,3 +71,82 @@ Exports data from the HashMap as a plain object (or a plain array if the HashMap
 
 #### HashMap.getKeys(), HashMap.getValues()
 Returns the keys or values as a plain array. Note that a slice()'d copy of the respective internal array is returned rather than the array itself; this is to prevent accidentally breaking the HashMap's internal consistency.
+
+### Utils.Url
+The Url class provides some common facilities to work with URLs. It makes it easy to construct URLs, alter query string parameters and compare differences between URLs. Here's what it can do:
+
+#### Url([src]) constructor
+Creates a new Url object. If 'src' is null, undefined or an empty string, the Url resolves to the current URL, otherwise resolves relatively to the current URL. For example, if you pass in only a path starting with a leading slash, the resulting URL will be relative to the current origin.
+
+#### Url.from(src)
+The static method Url.from() is basically a wrapper for the constructor which allows for nicer method chaining.
+
+#### Url.fromCurrent()
+The static method Url.fromCurrent() returns a new Url instance representing the current URL.
+
+#### Url.getDirName(path)
+The static method Url.getDirName() strips the trailing component of the path - everything up to, but not including, the last slash in the given path.
+
+#### Url.getRelativePath(from, to)
+Static method. Constructs a relative path leading from the 'from' path to the 'to' path. For example:
+```js
+Url.getRelativePath('/path/to/some/file.json', '/path/to/another/file.xml'); // '../another/file.xml'
+```
+
+#### Url.buildQuery(data[, pairs])
+Static method which constructs a query string without the leading '?' from the passed data. Supports nested objects and arrays, or a plain array containing `{name: ..., value: ...}` objects if 'pairs' is set to true.
+
+#### Url.parseQuery(query)
+This static method parses a query string and returns the data as a plain object. Supports nested objects and arrays and converts basic numeric values to integers or floats (if a decimal part is present).
+
+#### Url.getProtocol(), Url.getUsername(), Url.getPassword(), Url.getHostname(), Url.getPort(), Url.getPath(), Url.getQuery(), Url.getHash()
+Getters for basic URL parts. Pretty straightforward.
+
+#### Url.setProtocol(protocol), Url.setUsername(username), Url.setPassword(password), Url.setHostname(hostname), Url.setPort(port), Url.setPath(path), Url.setQuery(query), Url.setHash(hash)
+Setters for basic URL parts. Also quite self-explanatory.
+
+#### Url.getParam(name), Url.hasParam(name), Url.setParam(name, value), Url.removeParam(name), Url.addParams(params), Url.setParams(params)
+Basic methods for query string manipulation.
+
+#### Url.getAuthority()
+Returns the root part of the URL: [<username>[:<password>]@]host[:port].
+
+#### Url.toAbsolute()
+Returns the full absolute URL as a string.
+
+#### Url.toLocal()
+Returns the local part of the URL: path[?query][#hash]
+
+#### Url.toRelative(to)
+Returns a relative representation of the given URL to the 'to' argument. Examples:
+```js
+var url = new Url('http://google.com/search?q=NetteJS+rocks#results');
+url.toRelative('http://google.com'); // '/search?q=NetteJS+rocks#results'
+url.toRelative('http://facebook.com'); // '//google.com/search?q=NetteJS+rocks#results'
+url.toRelative('https://google.com'); // 'http://google.com/search?q=NetteJS+rocks#results'
+url.toRelative('http://google.com/search'); // '?q=NetteJS+rocks#results'
+```
+
+#### Url.toString()
+Returns Url.toAbsolute()
+
+#### Url.isLocal()
+Returns true if the given URL is within the same origin as the current URL (meaning it has the same protocol, username / password, hostname and port).
+
+#### Url.compare(to)
+Returns a bitmask representing parts of the given URL that differ from 'to'. The 'to' URL is first resolved from whatever is given into a fully qualified URL using the same process the Url constructor does. The constants from which this bitmask is created are:
+```js
+Url.PART.PROTOCOL = 128
+Url.PART.USERNAME = 64
+Url.PART.PASSWORD = 32
+Url.PART.HOSTNAME = 16
+Url.PART.PORT = 8
+Url.PART.PATH = 4
+Url.PART.QUERY = 2
+Url.PART.HASH = 1
+```
+That means, for example, that any value returned by Url.compare() that is less than 8 represents a local part change.
+
+
+### Utils.Strings
+*next*
