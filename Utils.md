@@ -219,7 +219,7 @@ Static wrapper for the DateTime constructor which allows for nicer method chaini
 Static; returns a new DateTime object set to the current time.
 
 #### DateTime.isDateObject(value)
-Static; returns true if the value looks like a JSON-encoded PHP DateTime, ie. it is an object with the keys 'date', 'timezone' and 'timezone-type'.
+Static; returns true if the value looks like a JSON-encoded PHP DateTime, ie. it is an object with the keys 'date', 'timezone' and 'timezone_type'.
 
 #### DateTime.isLeapYear(year)
 Static; returns true if the given year is a leap year.
