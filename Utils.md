@@ -34,10 +34,10 @@ Removes the first element from the HashMap and returns its value. Returns null i
 Inserts all the arguments at the beginning of the HashMap, shifting the numeric keys of later items.
 
 #### HashMap.slice([from[, to]])
-Returns a new HashMap containing items in the 'from' - 'to' range from the original HashMap. Note that the 'from' and 'to' arguments represent items' positions in the HashMap, not their numeric indices. Returns the removed items as a plain array.
+Returns a new HashMap containing items in the 'from' - 'to' range from the original HashMap. Note that the 'from' and 'to' arguments represent items' positions in the HashMap, not their numeric indices.
 
 #### HashMap.splice([from[, remove[, item[, ...]]]])
-Removes 'remove' items from the HashMap starting at position 'from' (again **not** *index*), optionally inserting new elements at the 'from' position. Numeric indices in the HashMap are not preserved.
+Removes 'remove' items from the HashMap starting at position 'from' (again **not** *index*), optionally inserting new elements at the 'from' position. Numeric indices in the HashMap are not preserved. Returns the removed items as a plain array.
 
 #### HashMap.set(key, value), HashMap.get(key[, need]), HashMap.has(key)
 Access methods for individual values in the HashMap. If the HashMap.get() method is called with the 'need' argument set to true, a RangeError is thrown for a non-existent key.
