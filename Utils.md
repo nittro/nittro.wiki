@@ -162,3 +162,39 @@ Simple string formatters. The first argument is the format string; the arguments
  - **`%a`**: insert a plain array, separating elements by `', '`; you can specify different separators using `%[x:y]a`, which would place 'x' between any items except the last two, which would be separated by 'y' - for example [1, 2, 3, 4] formatted with `%[, : and ]a`, would result in '1, 2, 3 and 4'.
 
 You can also use numbered arguments, again similarly to PHP: simply follow the '%' symbol with a number, then the '$' sign and then the rest of the format modifier, for example `%2$d` or `%4$.3f`.
+
+#### Strings.webalize(str[, chars[, ws]])
+Replaces all unsafe characters with '-'. Additional allowed characters may optionally be specified using the 'chars' argument. If 'ws' is set to true, all sequences of whitespace characters are first replaced with a '_' character. Leading and trailing '-' and '_' characters are trimmed from the resulting string.
+
+#### Strings.escapeRegex(str)
+Escapes all characters with special meaning inside regular expressions by prefixing them with a backslash.
+
+#### Strings.escapeHtml(str)
+Replaces all '&lt;', '&gt;' and '&amp;' characters as well as all single and double quotes with their respective HTML entities.
+
+#### Strings.split(str, re[, offsetCapture[, noEmpty[, delimCapture]]])
+Attempts to mimic PHP's preg_split(). Native JavaScript String.split() function can capture neither the offset nor the delimiters and filtering empty matches must be done manually as well. This function bridges that gap. The 'offsetCapture', 'noEmpty' and 'delimCapture' arguments are all booleans defaulting to false. 're' can either be a RegExp object or a string which will be internally converted to one. The behaviour of the flags is this:
+ - With 'offsetCapture' set to true the returned array contains arrays of [match, offset] instead of just the match.
+ - With 'noEmpty' set to true, any zero-length or whitespace-only matches (including delimiters when delimCapture is true) are omitted from the result array.
+ - With 'delimCapture' the matched delimiters are kept in the result array.
+
+#### Strings.trim(str[, chars]), Strings.trimLeft(str[, chars]), Strings.trimRight(str[, chars])
+Strips all the specified characters (or all whitespace characters if 'chars' isn't specified) from both ends, the start and the end of the string, respectively.
+
+#### Strings.firstUpper(str)
+Returns the string with the first character converted to uppercase.
+
+#### Strings.compare(a, b[, len])
+Compares the first 'len' characters of the strings 'a' and 'b' and returns true if they're the same, case insensitive. If 'len' is omitted, the shorter string's length is used instead.
+
+#### Strings.contains(haystack, needle)
+Returns true if 'needle' is contained within 'haystack'.
+
+#### Strings.isNumeric()
+Returns true if string is numeric, ie. it can be converted to a number using parseInt, parseFloat or `* 1`.
+
+#### Strings.nl2br(str[, collapse])
+Converts all newlines in 'str' to '&lt;br /&gt;' tags. If 'collapse' is true, multiple newlines in a sequence are converted into a single '&lt;br /&gt;'.
+
+#### Strings.random([len[, chars]])
+Generates a random string. The default length is 8 and the default character list is 'a-z0-9'.
