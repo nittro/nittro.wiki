@@ -198,3 +198,72 @@ Converts all newlines in 'str' to '&lt;br /&gt;' tags. If 'collapse' is true, mu
 
 #### Strings.random([len[, chars]])
 Generates a random string. The default length is 8 and the default character list is 'a-z0-9'.
+
+
+### Utils.DateTime
+Working with the native JavaScript Date object sucks. Outputting a formatted date is a nightmare and arithmetic operations with the Date object are even worse. The Utils.DateTime class aims to make your life a *lot* easier in that department.
+
+#### DateTime([src]) constructor
+Creates a new DateTime object. The constructor accepts either a JavaScript Date object, another DateTime object, an UNIX timestamp in milliseconds as a number, an UNIX timestamp in seconds prefixed with the '@' symbol, a string in the `Y-m-D([ \T]H:i(:s(.u))?P?)?` format (e.g. `2016-02-05`, `2016-02-05 19:05`, `2016-02-05T19:05:00+01:00`, `2016-02-05 19:05:00.000` etc.) or a string in a format the DateTime.modify() method accepts (see below).
+
+Additionally the method can cope with a JSON-encoded PHP DateTime object, which will present itself as a plain JavaScript object with the keys 'date', 'timezone' and 'timezone_type', but this may be unreliable depending on your PHP settings as the timezone will most likely be represented as a type 3 timezone ('Europe/Prague' etc) and with the exception of 'UTC' JavaScript has no native facilities for resolving this kind of timezone information, resulting in the timezone being lost and the raw date string being interpreted in the user's timezone instead. The safest way of passing a DateTime value from PHP to JavaScript is to pass a UNIX timestamp and displaying the date and time in the user's local timezone.
+
+Note also that JavaScript in general doesn't provide any tools for working with timezones. The JavaScript Date object has methods for getting and setting individual date/time properties either in the user's local timezone or in UTC. The DateTime class is a victim to this as well; if you pass a date/time string to the constructor which includes the timezone information in the '+HH:MM' format, the internal timestamp of the JavaScript Date object will be set correctly (and so, therefore, will be DateTime's), but the timezone offset will be immediately lost and afterwards you'll only be able to work with the Date object in the local timezone or in UTC - and consequentially the same will apply for the DateTime instance which wraps the Date object. Bear that in mind especially when scripting your datetime-local inputs.
+
+Now, let's see the API reference of the DateTime class:
+
+#### DateTime.from(src)
+Static wrapper for the DateTime constructor which allows for nicer method chaining.
+
+#### DateTime.now()
+Static; returns a new DateTime object set to the current time.
+
+#### DateTime.isDateObject(value)
+Static; returns true if the value looks like a JSON-encoded PHP DateTime, ie. it is an object with the keys 'date', 'timezone' and 'timezone-type'.
+
+#### DateTime.isLeapYear(year)
+Static; returns true if the given year is a leap year.
+
+#### DateTime.getDaysInMonth(month, year)
+Static; returns the number of days in a given month of a given year. Note that the month is 1-based here, unlike the JavaScript Date object's getMonth()/setMonth() methods, meaning that January is 1.
+
+#### DateTime.getLocalTzOffset()
+Static; returns the local timezone offset formatted as '+HH:MM'.
+
+#### Date object methods
+The DateTime class instances proxy calls to most of the native Date object's methods. The complete list of proxied methods is: `getTime()`, `getDate()`, `getDay()`, `getMonth()`, `getFullYear()`, `getHours()`, `getMinutes()`, `getSeconds()`, `getMilliseconds()`, `getTimezoneOffset()`, `getUTCDate()`, `getUTCDay()`, `getUTCMonth()`, `getUTCFullYear()`, `getUTCHours()`, `getUTCMinutes()`, `getUTCSeconds()`, `getUTCMilliseconds()`, `toDateString()`, `toISOString()`, `toJSON()`, `toLocaleDateString()`, `toLocaleFormat()`, `toLocaleTimeString()`, `toString()`, `toTimeString()`, `toUTCString()`, `setTime()`, `setDate()`, `setMonth()`, `setFullYear()`, `setHours()`, `setMinutes()`, `setSeconds()`, `setMilliseconds()`, `setUTCDate()`, `setUTCMonth()`, `setUTCFullYear()`, `setUTCHours()`, `setUTCMinutes()`, `setUTCSeconds()`, `setUTCMilliseconds()`. See the [MDN documentation on the Date object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) to learn more about the setters' arguments.
+
+#### DateTime.getTimestamp()
+Returns the internal UNIX timestamp of the instance in seconds as a number.
+
+#### DateTime.getDateObject()
+Returns the internal Date object of the instance.
+
+#### DateTime.valueOf()
+Returns DateTime.getTimestamp(). Useful for comparing two DateTime instances using regular comparison operators since JavaScript calls the valueOf() method automatically.
+
+#### DateTime.modify(str)
+Similarly to PHP's DateTime::modify(), this method can alter the internal timestamp of the instance. The formal syntax of the modification directive is this:
+```
+[<base-date> [at]] [<base-time>] <relative-offset>*
+```
+Where:
+ - `<base-date>` can be either 'yesterday', 'today', 'now' or 'tomorrow' and sets the base *date* only; 'yesterday' and 'tomorrow' are relative to the *internal* timestamp of the DateTime instance, while 'today' and 'now' both literally mean *now*; the "at" word has no special meaning, it's just visual sugar
+ - `<base-time>` can be either 'noon', 'midnight' or a time in the format `HH:MM[:SS] [am|pm]` and sets the base *time*
+ - `<relative-offset>` can occur multiple times and consists of an optional sign (+ or -), a number and a unit ('years', 'months', 'weeks', 'days', 'hours', 'minutes', 'seconds'; both singular and plural forms of the units work)
+
+Examples:
+```js
+var dt = DateTime.from('2016-02-05 20:00:00');
+dt.modify('yesterday noon + 3 hours'); // '2016-02-04 15:00:00'
+dt.modify('tomorrow at midnight'); // '2016-02-06 00:00:00'
+dt.modify('+5 hours -10 minutes +725 seconds'); // '2016-02-06 05:02:05'
+dt.modify('now'); // who the hell knows? try looking in your screen corners :P
+dt.modify('today at 3:00pm'); // that's 15:00 on the don't-knowth of Don't-care
+```
+
+#### DateTime.modifyClone(str)
+Clones the DateTime instance, then calls modify() on it and returns the cloned and modified instance.
+
+#### DateTime.format(format, utc)
+Returns a formatted date according to the supplied 'format' string. By default the output is in the user's local timezone; by setting the second argument to true you can get the output to be in UTC. To see a list of possible format placeholders, take a look at PHP's [date() function](http://php.net/date) - DateTime.format() supports most of them, except for `W`, `o`, `e`, `I` (uppercase `i`) and `T`.
