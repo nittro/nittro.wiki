@@ -109,7 +109,7 @@ Setters for basic URL parts. Also quite self-explanatory.
 Basic methods for query string manipulation.
 
 #### Url.getAuthority()
-Returns the root part of the URL: [<username>[:<password>]@]host[:port].
+Returns the root part of the URL: [&lt;username&gt;[:&lt;password&gt;]@]host[:port].
 
 #### Url.toAbsolute()
 Returns the full absolute URL as a string.
