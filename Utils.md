@@ -375,5 +375,5 @@ DateInterval.from('3 dny 5 hodin 34 minut 12 sekund').format(); // '3 dny 6 hodi
 
 // DateTime.modify() now understands the translated values
 // in the relative part of the modify directive:
-DateTime.now().modify('zítra v poledne + 3 hodiny + 15 minut').format('Y-m-d H:i:s'); // '2016-02-09 15:15:00'
+DateTime.now().modify('zítra v poledne + 3 hodiny + 15 minut').format('Y-m-d H:i:s'); // '2016-02-10 15:15:00'
 ```
