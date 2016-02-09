@@ -243,7 +243,7 @@ Returns the internal Date object of the instance.
 Returns DateTime.getTimestamp(). Useful for comparing two DateTime instances using regular comparison operators since JavaScript calls the valueOf() method automatically.
 
 #### DateTime.modify(str)
-Similarly to PHP's DateTime::modify(), this method can alter the internal timestamp of the instance. The formal syntax of the modification directive is this:
+Similarly to PHP's DateTime::modify(), this method can alter the internal timestamp of the instance. The argument can either be a DateInterval instance (see below) or a string. The formal syntax of the modification directive is this:
 ```
 [<base-date> [at]] [<base-time>] <relative-offset>*
 ```
@@ -325,4 +325,48 @@ DateInterval.setSeparators(' / ');
 interval.format(true); // '2 weeks / 3 days / 20 hours / 15 minutes'
 DateInterval.setSeparators(', ', ' & ');
 interval.format(true); // '2 weeks, 3 days, 20 hours & 15 minutes'
+```
+
+### Utils.Date* localisation
+Both the DateTime and DateInterval class can be localised. The DateTime class has the static property 'keywords' with the following structure:
+```js
+DateTime.keywords = {
+    // used by DateTime.format()
+    weekdays: {
+        abbrev: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+        full: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+    },
+    months: {
+        abbrev: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        full: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+    },
+
+    // used by DateTime.modify()
+    relative: {
+        now: 'now',
+        today: 'today',
+        tomorrow: 'tomorrow',
+        yesterday: 'yesterday',
+        noon: 'noon',
+        midnight: 'midnight',
+        at: 'at'
+    }
+};
+```
+
+The DateInterval class has a static method 'setHelpers(helpers)', which accepts a single array with eight elements, each of which is an object containing the properties 'pattern' and 'toString'. The 'pattern' property is a regular expression and the 'toString' property is a function which should return the correct keyword for the given time unit; it is passed the number of units as the first argument which allows you to implement singular / plural switching. An example of how to define the Czech localisation for the DateInterval class:
+
+```js
+DateInterval.setHelpers([
+    { pattern: /^(?:roky?|let)$/, toString: function(n) { return n === 1 ? 'rok' : (n > 1 && n < 5 ? 'roky' : 'let'); } },
+    { pattern: /^měsíc[eů]?$/, toString: function(n) { return n === 1 ? 'měsíc' : (n > 1 && n < 5 ? 'měsíce' : 'měsíců'); } },
+    { pattern: /^(?:týden|týdn[yů])$/, toString: function(n) { return n === 1 ? 'týden' : (n > 1 && n < 5 ? 'týdny' : 'týdnů'); } },
+    { pattern: /^(?:den|dny|dn[íů])$/, toString: function(n) { return n === 1 ? 'den' : (n > 1 && n < 5 ? 'dny' : 'dní'); } },
+    { pattern: /^hodin[ay]?$/, toString: function(n) { return n === 1 ? 'hodina' : (n > 1 && n < 5 ? 'hodiny' : 'hodin'); } },
+    { pattern: /^minut[ay]?$/, toString: function(n) { return n === 1 ? 'minuta' : (n > 1 && n < 5 ? 'minuty' : 'minut'); } },
+    { pattern: /^(?:vteřin[ay]?|sekund[ay]?)$/, toString: function(n) { return n === 1 ? 'sekunda' : (n > 1 && n < 5 ? 'sekundy' : 'sekund'); } },
+    { pattern: /^milisekund[ay]?$/, toString: function(n) { return n === 1 ? 'milisekunda' : (n > 1 && n < 5 ? 'milisekundy' : 'milisekund'); } }
+]);
+
+DateInterval.from('3 dny 5 hodin 34 minut 12 sekund').format(); // '3 dny 6 hodin'
 ```
