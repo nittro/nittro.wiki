@@ -309,4 +309,4 @@ Formats the interval according to the given argument. If the argument is a numbe
 - `%s` - seconds, padded with a leading zero if less than 10
 - `%S` - seconds without padding
 - `%-` - the 'minus' symbol, only if the interval is negative
-- '%+' - the sign of the interval ('+' or '-')
+- `%+` - the sign of the interval ('+' or '-')
