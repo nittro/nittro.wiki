@@ -109,7 +109,7 @@ The Nette.DI.Context class implements the Nette.DI.Container mixin and extends i
 #### Nette.DI.Context([config])
 The class constructor accepts an optional config object which can have the following keys:
  - 'params': parameters which can be injected to services or retrieved using the Context.getParam() method
- - 'services': an object containing service definitions as you would pass them to the Container.addDefinition() method
+ - 'services': an object containing service definitions as you would pass them to the Container.addServiceDefinition() method
  - 'factories': an object containing factory definitions
 
 Factories differ from services in that they should return a new instance of an object each time they're invoked whereas service instances are shared throughout the application.
