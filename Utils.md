@@ -310,3 +310,19 @@ Formats the interval according to the given argument. If the argument is a numbe
 - `%S` - seconds without padding
 - `%-` - the 'minus' symbol, only if the interval is negative
 - `%+` - the sign of the interval ('+' or '-')
+
+Examples:
+```js
+var interval = new DateInterval('2 weeks 3 days 20 hours 15 minutes');
+interval.getLength(); // 1548900000
+interval.format(); // '2 weeks and 4 days'
+interval.format(true); // '2 weeks, 3 days, 20 hours and 15 minutes'
+interval.format(3); // '2 weeks, 3 days and 20 hours'
+interval.format('%d'); // '18 days'
+
+// You can use different separators for automatic formatting:
+DateInterval.setSeparators(' / ');
+interval.format(true); // '2 weeks / 3 days / 20 hours / 15 minutes'
+DateInterval.setSeparators(', ', ' & ');
+interval.format(true); // '2 weeks, 3 days, 20 hours & 15 minutes'
+```
