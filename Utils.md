@@ -267,3 +267,46 @@ Clones the DateTime instance, then calls modify() on it and returns the cloned a
 
 #### DateTime.format(format, utc)
 Returns a formatted date according to the supplied 'format' string. By default the output is in the user's local timezone; by setting the second argument to true you can get the output to be in UTC. To see a list of possible format placeholders, take a look at PHP's [date() function](http://php.net/date) - DateTime.format() supports most of them, except for `W`, `o`, `e`, `I` (uppercase `i`) and `T`.
+
+### Utils.DateInterval
+An arbitrary timespan can be expressed as a DateInterval instance. DateInterval instances can be compared, added, subtracted, and of course formatted as a string. The DateTime.modify() method internally utilises the DateInterval class to process the relative portions of the modification string.
+
+#### DateInterval(interval) constructor
+The constructor accepts either a number of milliseconds, a string composed of relative time declarations like '2 days' or '-4 hours 5 minutes' or another DateInterval instance.
+
+#### DateInterval.from(interval)
+A static wrapper for the DateInterval constructor to allow nicer method chaining.
+
+#### DateInterval.add(interval)
+Adds the specified interval to the current value. Accepts the same input as the constructor.
+
+#### DateInterval.subtract(interval)
+Subtracts the specified interval to the current value. Accepts the same input as the constructor.
+
+#### DateInterval.isNegative()
+Returns true if the interval is negative. Duh.
+
+#### DateInterval.getLength()
+Returns the length of the interval in milliseconds.
+
+#### DateInterval.valueOf()
+Alias for DateInterval.getLength(), with the added benefit that it allows comparing two DateInterval instances using the standard &lt; and &gt; operators.
+
+#### DateInterval.format(*string* pattern)
+#### DateInterval.format(*int* precision)
+#### DateInterval.format([*bool* precise])
+Formats the interval according to the given argument. If the argument is a number then the interval is formatted automatically up to the given precision with the last value being rounded. If the argument is a boolean or a falsy value, the interval is formatted automatically up to either full precision if the argument is true or up to two fields if the argument is falsy. Lastly, if the argument is a string the interval is formatted according to the formatting string; the following placeholders are available:
+- `%y` - years
+- `%w` - weeks
+- `%m` - months, padded with a leading zero if less than 10
+- `%n` - months without padding
+- `%d` - days, padded with a leading zero if less than 10
+- `%j` - days without padding
+- `%H` - hours, padded with a leading zero if less than 10
+- `%G` - hours without padding
+- `%i` - minutes, padded with a leading zero if less than 10
+- `%I` (uppercase `i`) - minutes without padding
+- `%s` - seconds, padded with a leading zero if less than 10
+- `%S` - seconds without padding
+- `%-` - the 'minus' symbol, only if the interval is negative
+- '%+' - the sign of the interval ('+' or '-')
