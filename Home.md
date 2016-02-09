@@ -32,6 +32,7 @@ Here you can find a more thorough documentation on how NetteJS works and how it 
       * [[Strings|Utils#utilsstrings]]
       * [[DateTime|Utils#utilsdatetime]]
       * [[DateInterval|Utils#utilsdateinterval]]
+      * [[Date* localisation|Utils#utilsdate-localisation]]
   * [[Custom services]]
   * Dialogs
   * Flash Messages
