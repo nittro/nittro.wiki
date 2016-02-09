@@ -20,7 +20,7 @@ HashMap.from(data, keys); // will contain 'c' => 'foo', 'e' => 'bar' and have a 
                           // (corresponding values for 'a', 'b' and 'd' were undefined and
                           // there were no keys for indices 5 through 9 in 'data')
 
-data = {a: 'foo', b: 'bar', e: 'baz', dummy: 'yum'};
+data = {a: 'foo', e: 'baz', dummy: 'yum', b: 'bar'};
 HashMap.from(data, keys); // will contain 'a' => 'foo', 'b' => 'bar' and 'e' => 'baz';
                           // 'dummy' was excluded because the key wasn't present in 'keys'
 ```
