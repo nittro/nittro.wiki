@@ -328,30 +328,33 @@ interval.format(true); // '2 weeks, 3 days, 20 hours & 15 minutes'
 ```
 
 ### Utils.Date* localisation
-Both the DateTime and DateInterval class can be localised. The DateTime class has the static property 'keywords' with the following structure:
+Both the DateTime and DateInterval class can be localised. The DateTime class has the static property 'keywords' with the following structure (translation to Czech provided as an example):
 ```js
 DateTime.keywords = {
     // used by DateTime.format()
     weekdays: {
-        abbrev: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-        full: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+        abbrev: ['ne', 'po', 'út', 'st', 'čt', 'pá', 'so'],
+            full: ['neděle', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota']
     },
     months: {
-        abbrev: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-        full: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+        abbrev: ['led', 'úno', 'bře', 'dub', 'kvě', 'čer', 'čvc', 'srp', 'zář', 'říj', 'lis', 'pro'],
+        full: ['ledna', 'února', 'března', 'dubna', 'května', 'června', 'července', 'srpna', 'září', 'října', 'listopadu', 'prosince']
     },
 
     // used by DateTime.modify()
     relative: {
-        now: 'now',
-        today: 'today',
-        tomorrow: 'tomorrow',
-        yesterday: 'yesterday',
-        noon: 'noon',
-        midnight: 'midnight',
-        at: 'at'
+        now: 'teď',
+        today: 'dnes',
+        tomorrow: 'zítra',
+        yesterday: 'včera',
+        noon: 'poledne',
+        midnight: 'o půlnoci',
+        at: 'v'
     }
 };
+
+DateTime.now().format('l, j. F Y'); // 'úterý, 9. února 2016'
+DateTime.now().modify('včera o půlnoci');
 ```
 
 The DateInterval class has a static method 'setHelpers(helpers)', which accepts a single array with eight elements, each of which is an object containing the properties 'pattern' and 'toString'. The 'pattern' property is a regular expression and the 'toString' property is a function which should return the correct keyword for the given time unit; it is passed the number of units as the first argument which allows you to implement singular / plural switching. An example of how to define the Czech localisation for the DateInterval class:
@@ -369,4 +372,8 @@ DateInterval.setHelpers([
 ]);
 
 DateInterval.from('3 dny 5 hodin 34 minut 12 sekund').format(); // '3 dny 6 hodin'
+
+// DateTime.modify() now understands the translated values
+// in the relative part of the modify directive:
+DateTime.now().modify('zítra v poledne + 3 hodiny + 15 minut').format('Y-m-d H:i:s'); // '2016-02-09 15:15:00'
 ```
