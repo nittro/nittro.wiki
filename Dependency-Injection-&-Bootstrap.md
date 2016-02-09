@@ -33,22 +33,22 @@ Registers a service in the DI Container. A service can really be anything - an o
 app.addService('ajax', new Nette.Ajax.Service());
 ```
 
-#### Container.addDefinition(name, definition)
+#### Container.addServiceDefinition(name, definition)
 Registers a service definition in the DIC. A definition can either be a string or an object with the 'factory' property.
 
 ```js
-app.addDefinition('ajax', 'Nette.Ajax.Service()');
+app.addServiceDefinition('ajax', 'Nette.Ajax.Service()');
 
 // String definitions are parsed as Neon strings, which means
 // you can provide arguments to your service constructors.
 // Note the exclamation mark at the end of the definition string:
 // that means the service should be created as soon as the
 // container's runServices() method is called.
-app.addDefinition('analytics', 'App.Services.GoogleAnalytics("UA-XXXXXXX-X")!');
+app.addServiceDefinition('analytics', 'App.Services.GoogleAnalytics("UA-XXXXXXX-X")!');
 
 // a definition can either be a string as shown
 // in the previous example, or an object:
-app.addDefinition('analytics', {
+app.addServiceDefinition('analytics', {
     factory: 'App.Services.GoogleAnalytics("UA-XXXXXXX-X")',
 
     // optional service setup tasks to be called
@@ -66,19 +66,19 @@ app.addDefinition('analytics', {
 });
 ```
 
-#### Container.hasService(name), Container.getService(name), Container.isCreated(name)
+#### Container.hasService(name), Container.getService(name), Container.isServiceCreated(name)
 These are pretty straightforward:
 
 ```js
 app.hasService('ajax'); // true
 app.hasService('foobar'); // false
 
-app.isCreated('ajax'); // false
+app.isServiceCreated('ajax'); // false
 
 app.getService('ajax'); // instance of Nette.Ajax.Service
 app.getService('foobar'); // throws an Error
 
-app.isCreated('ajax'); // true
+app.isServiceCreated('ajax'); // true
 ```
 
 #### Container.invoke(callback[, args[, thisArg]])
