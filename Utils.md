@@ -6,6 +6,25 @@ The HashMap class provides a functionality similar to PHP arrays. Regular JavaSc
 #### HashMap([src]) constructor
 Creates a new HashMap. The optional 'src' argument may either be an array, a plain object or another HashMap. If a 'src' argument is passed, a shallow copy is imported, meaning any objects within the 'src' argument are shared between the new HashMap and the original 'src' object.
 
+#### HashMap.from(data[, keys])
+If only a single argument is present, it is the equivalent of creating a new HashMap instance with the same argument. If the second argument is present, it must be a plain array. The new HashMap is then combined using the second argument as keys and the first argument as a source for values; only values with corresponding keys in the 'keys' array are inserted into the new HashMap and only if they are not undefined. Examples:
+
+```js
+var keys = ['a', 'b', 'c', 'd', 'e'],
+    data = new Array(10);
+
+data[2] = 'foo';
+data[4] = 'bar';
+data[8] = 'baz';
+HashMap.from(data, keys); // will contain 'c' => 'foo', 'e' => 'bar' and have a length of 2
+                          // (corresponding values for 'a', 'b' and 'd' were undefined and
+                          // there were no keys for indices 5 through 9 in 'data')
+
+data = {a: 'foo', b: 'bar', e: 'baz', dummy: 'yum'}
+HashMap.from(data, keys); // will contain 'a' => 'foo', 'b' => 'bar' and 'e' => 'baz';
+                          // 'dummy' was excluded because the key wasn't present in 'keys'
+```
+
 #### HashMap.length
 Returns, quite predictably, the number of items stored in the HashMap.
 
