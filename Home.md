@@ -36,5 +36,3 @@ Here you can find a more thorough documentation on how NetteJS works and how it 
   * [[Custom services]]
   * Dialogs
   * Flash Messages
-
-.. and more.
