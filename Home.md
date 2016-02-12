@@ -19,6 +19,7 @@ Here you can find a more thorough documentation on how NetteJS works and how it 
   * [[Forms]]
       * [[Nette.Forms.Locator|Forms#netteformslocator]]
       * [[Nette.Forms.Form|Forms#netteformsform]]
+      * [[A note about netteForms.js|Forms#a-note-about-netteformsjs]]
   * [[The Page service]]
       * [[AJAX|The Page service#ajax]]
       * [[Snippet lifecycle|The Page service#snippet-lifecycle]]
