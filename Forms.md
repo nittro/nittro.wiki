@@ -42,3 +42,13 @@ Submits the form, either by triggering a HTML 'click' event on the submit button
 
 #### Form.reset()
 Triggers the DOM 'reset' event on the form element. The Form class by default listens for the 'reset' events and when they occur, it attempts to reset the more wilful input elements like checkboxes and select boxes; you can specify a 'data-default-value' attribute to tell the Form class what the default state of these elements should look like, or you can give them the 'no-reset' class to prevent this behaviour.
+
+### A note about netteForms.js
+
+The distribution `netteForms.js` asset has one very annoying feature: if you load it in a browser environment, it automatically registers handlers for any forms which are present on the page when it first loads. This behaviour is incompatible with NetteJS. Therefore you need to edit your copy of `netteForms.js` and remove or comment out the following line in the initialisation section:
+
+```js
+global.Nette.initOnLoad();
+```
+
+If you use the full distribution package of NetteJS (`nette.full.js`), it already contains a patched version of `netteForms.js`, so you don't need to worry about this.
