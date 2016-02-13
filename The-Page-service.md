@@ -103,12 +103,12 @@ To specify which elements should transition when a link is clicked or a form is 
 
 The three phases of navigating from page to page are as follows:
  - **The 'out' phase**: The AJAX request is sent and the classes 'transition-out' and 'transition-active' are added to all the transitioning elements.
- - **The 'middle' phase**: 300ms after the 'out' phase or when the AJAX request finishes loading, whichever comes later.
+ - **The 'middle' phase**: When all transitioning elements have finished their transitions or when the AJAX request finishes loading, whichever comes later.
      - The 'transition-out' and 'transition-active' classes are removed from the transitioning elements and replaced with 'transition-middle'
      - The *PREPARE_TEARDOWN* and *RUN_TEARDOWN* phases are run for any snippets which are about to be removed from the page or updated with new content
      - Any snippets received in the AJAX response are applied to the page
      - The *PREPARE_SETUP* and *RUN_SETUP* phases of the snippets' lifecycle are run.
      - The 'update' event is fired on the Page service
- - **The 'in' phase**: The 'transition-middle' class is removed from the transitioning elements and replaced with 'transition-active' and 'transition-in'. 300ms later the 'transition-active' and 'transition-in' classes are removed again.
+ - **The 'in' phase**: The 'transition-middle' class is removed from the transitioning elements and replaced with 'transition-active' and 'transition-in'. After the transitioning elements finish transitioning the 'transition-active' and 'transition-in' classes are removed again.
 
-N.b. The transitions are managed by the 'transition' service which is defined in bootstrap with a single argument, whose value is 300. The value specifies the transition durations you may have noticed above and is global. The issue here is that even though the 'transitionEnd' event has pretty decent browser support these days, there is no way for the transition service to know how many 'transitionEnd' events it should really expect: the 'transitionEnd' event bubbles and based on the sequentially applied classes during the transition more than one 'transitionEnd' event may occur per each transitioned element (or none at all). This would make the transitions unpredictable and buggy.
+N.b. The duration of the transitions is read at runtime using `getComputedStyle()`. If `getComputedStyle()` is unavailable, a default value is used; this value is passed to the Transitions service constructor. In the example bootstrap which is also part of the `nette.full.js` package this value is set to 300, which means that the default duration for any transition is 300 ms.
