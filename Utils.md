@@ -91,8 +91,6 @@ Exports data from the HashMap as a plain object (or a plain array if the HashMap
 #### HashMap.getKeys(), HashMap.getValues()
 Returns the keys or values as a plain array. Note that a slice()'d copy of the respective internal array is returned rather than the array itself; this is to prevent accidentally breaking the HashMap's internal consistency.
 
-[[Home]] | [[HashMap|Utils#utilshashmap]] | [[Strings|Utils#utilsstrings]]
-
 ### Utils.Url
 The Url class provides some common facilities to work with URLs. It makes it easy to construct URLs, alter query string parameters and compare differences between URLs. Here's what it can do:
 
