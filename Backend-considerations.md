@@ -18,6 +18,7 @@ In my experience I've found that there is a simple pattern the backend can follo
  2. Create a protected or public method isSignalled() which returns this property
  3. In the startup() method set this property to `$this->getSignal() !== null`
  4. Run the following code in the afterRender() method:
+
 ```php
 if ($this->isAjax() && !$this->isControlInvalid() && !$this->isSignalled()) {
     // redraw all the snippets that should be updated
