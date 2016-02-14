@@ -6,7 +6,7 @@ Inline JavaScript is also recently being frown upon in light of the new Content 
 
 And that's what _stack is for. _stack is more of a development pattern than an actual library; the minified code of the _stack library is under 500 Bytes before gzipping, or just under 700 Bytes for the async version. The idea is basically this: as early in your layout template as possible (e.g. right after the opening &lt;head&gt; tag) run an inline JavaScript code which registers a plain JS Array called '_stack' in the global scope. Wrap any inline code you wish to run in your templates in a closure and instead of calling that closure directly use the '_stack' array's `push()` method to push it on top of the array.
 
-The _stack library, once loaded, will execute all functions that have been thus pushed onto the stack so far, and then it will replace the array's `push()` method with one that will execute any code pushed onto the stack immediately instead of placing it at the top of the stack. Therefore all code that appears inline in the page upon the initial page load gets deferred until the _stack library is run (and the async version of the _stack library won't run the code until the _context library is loaded, and NetteJS along with it) and any code inserted into the page further down the road (e.g. code included in snippets applied to the page when an AJAX request loads) will get executed immediately (as all the needed libraries are already present). That's all it takes!
+The _stack library, once loaded, will execute all functions that have been thus pushed onto the stack so far, and then it will replace the array's `push()` method with one that will execute any code pushed onto the stack immediately instead of placing it at the top of the stack. Therefore all code that appears inline in the page upon the initial page load gets deferred until the _stack library is run (and the async version of the _stack library won't run the code until the _context library is loaded, and Nittro along with it) and any code inserted into the page further down the road (e.g. code included in snippets applied to the page when an AJAX request loads) will get executed immediately (as all the needed libraries are already present). That's all it takes!
 
 An overview which might give you a better idea of the code flow:
 ```html
@@ -20,7 +20,7 @@ An overview which might give you a better idea of the code flow:
 
         <!-- other head section stuff -->
 
-        <!-- load the JS libraries - includes jQuery, nette.min.js and stack.min.js -->
+        <!-- load the JS libraries - includes jQuery, nittro.min.js and stack.min.js -->
         <script type="text/javascript" src="js/libs.min.js" async defer></script>
     </head>
     <body>

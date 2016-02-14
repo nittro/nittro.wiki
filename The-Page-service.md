@@ -1,4 +1,4 @@
-The Page service is what binds all of NetteJS's awesomeness together and what applies that awesomeness to your page. It dispatches links and forms with the 'ajax' class through the 'ajax' service, manages snippets and browser history, displays flash messages when they are received and generally rocks. Let's take a more detailed look at all the stuff it does:
+The Page service is what binds all of Nittro's awesomeness together and what applies that awesomeness to your page. It dispatches links and forms with the 'ajax' class through the 'ajax' service, manages snippets and browser history, displays flash messages when they are received and generally rocks. Let's take a more detailed look at all the stuff it does:
 
 ### AJAX
 All links and forms with the HTML class 'ajax' are, when clicked / submitted, dispatched through the 'ajax' service. Forms support AJAX file uploads. You can also navigate manually, using one of the following three methods:
@@ -25,7 +25,7 @@ But if many snippets need to do extensive damage to the DOM in their setup and t
  - *PREPARE_TEARDOWN*, where you again shouldn't make any changes to the DOM; and
  - *RUN_TEARDOWN*, where you can smash the DOM to pieces for all I care.
 
-The Page.getSnippet(id) method will return a Nette.Page.Snippet object which has two methods you can use to register scripts to run during the individual lifecycle phases: Snippet.setup([prepare, ]run) and Snippet.teardown([prepare, ]run). The 'prepare' callbacks are optional in both cases: if only one argument is specified, it is run in the corresponding 'run' phase. Both methods return the original Snippet instance, allowing chaining. So for example:
+The Page.getSnippet(id) method will return a Nittro.Page.Snippet object which has two methods you can use to register scripts to run during the individual lifecycle phases: Snippet.setup([prepare, ]run) and Snippet.teardown([prepare, ]run). The 'prepare' callbacks are optional in both cases: if only one argument is specified, it is run in the corresponding 'run' phase. Both methods return the original Snippet instance, allowing chaining. So for example:
 
 ```js
 var width = null;
@@ -52,7 +52,7 @@ di.getService('page').getSnippet('snippet--content')
 
 
 ### Dynamic snippets
-NetteJS has advanced support for dynamic snippets. Not only can dynamic snippets be added and / or removed to a container, but they can also be sorted using complex sorting criteria.
+Nittro has advanced support for dynamic snippets. Not only can dynamic snippets be added and / or removed to a container, but they can also be sorted using complex sorting criteria.
 
 All dynamic snippet containers at a bare minimum need to have the 'snippet-container' class and the 'data-dynamic-mask' attribute. The dynamic mask is a regexp which should match the dynamic snippet ids. Example:
 ```html
@@ -97,7 +97,7 @@ If you need to remove a dynamic snippet when a link is clicked or a form is subm
 ```
 
 ### Page transitions
-Because loading a page in the background using AJAX looks like nothing's happening to the user, it is a good practice to apply brief animations, or transitions, to the most important parts of the page that are going to be updated. NetteJS gives you the tools to do this easily and consistently and, most importantly, in the part of your code where presentation matters belong: the stylesheets. NetteJS doesn't animate the transitioned elements directly in any way; instead, it just applies a given set of classes in a given order and it is up to you to specify the animations as CSS transitions in your stylesheet. This gives you all the flexibility of CSS while also being considerate of the user experience: CSS transitions are predictable for the browser and therefore the browser can employ optimisation techniques such as hardware acceleration etc. Check out the file src/css/nette-transitions.less to see two very basic transition implementations to give you some ideas :-)
+Because loading a page in the background using AJAX looks like nothing's happening to the user, it is a good practice to apply brief animations, or transitions, to the most important parts of the page that are going to be updated. Nittro gives you the tools to do this easily and consistently and, most importantly, in the part of your code where presentation matters belong: the stylesheets. Nittro doesn't animate the transitioned elements directly in any way; instead, it just applies a given set of classes in a given order and it is up to you to specify the animations as CSS transitions in your stylesheet. This gives you all the flexibility of CSS while also being considerate of the user experience: CSS transitions are predictable for the browser and therefore the browser can employ optimisation techniques such as hardware acceleration etc. Check out the file src/css/nittro-transitions.less to see two very basic transition implementations to give you some ideas :-)
 
 To specify which elements should transition when a link is clicked or a form is submitted you can use the 'data-transition' attribute. Its value should be one or more comma-separated simple selectors targeting the elements you'd like to transition. "Simple selector" in this case means that the selector can only be a single ID or class selector - so you can only use things like '#snippet--content' or '.content-snippet', not advanced stuff like '#snippet-content > div + section.content'.
 

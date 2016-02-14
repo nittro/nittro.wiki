@@ -1,4 +1,4 @@
-NetteJS includes a small set of utility classes to simplify some repeated tasks.
+Nittro includes a small set of utility classes to simplify some repeated tasks.
 
 ### Utils.HashMap
 The HashMap class provides a functionality similar to PHP arrays. Regular JavaScript arrays can only have numeric indices and JavaScript objects which are often used in place of associative arrays don't guarantee the properties to stay in the same order you set them. Enter HashMap.
@@ -139,11 +139,11 @@ Returns the local part of the URL: path[?query][#hash]
 #### Url.toRelative(to)
 Returns a relative representation of the given URL to the 'to' argument. Examples:
 ```js
-var url = new Url('http://google.com/search?q=NetteJS+rocks#results');
-url.toRelative('http://google.com'); // '/search?q=NetteJS+rocks#results'
-url.toRelative('http://facebook.com'); // '//google.com/search?q=NetteJS+rocks#results'
-url.toRelative('https://google.com'); // 'http://google.com/search?q=NetteJS+rocks#results'
-url.toRelative('http://google.com/search'); // '?q=NetteJS+rocks#results'
+var url = new Url('http://google.com/search?q=Nittro+rocks#results');
+url.toRelative('http://google.com'); // '/search?q=Nittro+rocks#results'
+url.toRelative('http://facebook.com'); // '//google.com/search?q=Nittro+rocks#results'
+url.toRelative('https://google.com'); // 'http://google.com/search?q=Nittro+rocks#results'
+url.toRelative('http://google.com/search'); // '?q=Nittro+rocks#results'
 ```
 
 #### Url.toString()

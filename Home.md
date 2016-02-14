@@ -1,6 +1,6 @@
-Welcome to the nettejs wiki!
+Welcome to the nittro wiki!
 
-Here you can find a more thorough documentation on how NetteJS works and how it is intended to be used. This wiki is currently work-in-progress and will be expanded as my free time allows.
+Here you can find a more thorough documentation on how Nittro works and how it is intended to be used. This wiki is currently work-in-progress and will be expanded as my free time allows.
 
   * [[Quick setup]]
   * [[Advanced setup]]
@@ -14,12 +14,12 @@ Here you can find a more thorough documentation on how NetteJS works and how it 
       * [[Loading resources|_context#loading-resources]]
   * [[_stack]]
   * [[Dependency Injection & Bootstrap]]
-      * [[Nette.DI.Container|Dependency Injection & Bootstrap#nettedicontainer]]
-      * [[Nette.DI.Context|Dependency Injection & Bootstrap#nettedicontext]]
+      * [[Nittro.DI.Container|Dependency Injection & Bootstrap#nittrodicontainer]]
+      * [[Nittro.DI.Context|Dependency Injection & Bootstrap#nittrodicontext]]
       * [[Bootstrap|Dependency Injection & Bootstrap#bootstrap]]
   * [[Forms]]
-      * [[Nette.Forms.Locator|Forms#netteformslocator]]
-      * [[Nette.Forms.Form|Forms#netteformsform]]
+      * [[Nittro.Forms.Locator|Forms#nittroformslocator]]
+      * [[Nittro.Forms.Form|Forms#nittroformsform]]
       * [[A note about netteForms.js|Forms#a-note-about-netteformsjs]]
   * [[The Page service]]
       * [[AJAX|The Page service#ajax]]

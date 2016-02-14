@@ -1,4 +1,4 @@
-_context is a small utility tool implementing the basic features NetteJS is built on top of: a simple OOP pattern for creating and extending classes, namespace management tools and the loading of additional resources.
+_context is a small utility tool implementing the basic features Nittro is built on top of: a simple OOP pattern for creating and extending classes, namespace management tools and the loading of additional resources.
 
 ### OOP
 
@@ -10,7 +10,7 @@ The _context.extend() method takes a constructor (a simple JavaScript function) 
 ```js
 var Person = _context.extend(function(gender, name) {
 
-    // A common pattern in NetteJS is that all of an object's data that is
+    // A common pattern in Nittro is that all of an object's data that is
     // considered private is stored under the '_' (underscore) property
     this._ = {
         gender: gender,

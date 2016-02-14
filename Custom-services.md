@@ -1,4 +1,4 @@
-You can extend NetteJS functionality by creating custom services tailored specifically for your page's needs. Let's take a look at an example to see how it's done. We'll build a simple service which will open any links with the 'lightbox' class in a lightbox instead of a new window. Let's assume for the sake of the example that jQuery and FancyBox have been loaded alongside NetteJS.
+You can extend Nittro functionality by creating custom services tailored specifically for your page's needs. Let's take a look at an example to see how it's done. We'll build a simple service which will open any links with the 'lightbox' class in a lightbox instead of a new window. Let's assume for the sake of the example that jQuery and FancyBox have been loaded alongside Nittro.
 
 ```js
 // file 'js/App/Services/LightboxHelper.js'
@@ -31,7 +31,7 @@ _context.invoke('App.Services', function(DOM) {
 }, { DOM: 'Utils.DOM' });
 
 // in bootstrap
-var di = new Nette.DI.Context({
+var di = new Nittro.DI.Context({
     ...
     services: {
         ...
