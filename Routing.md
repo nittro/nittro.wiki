@@ -28,7 +28,7 @@ di.getService('router').getDOMRoute('#snippet--content')
 URL routes are specified using masks similar to those used by the Nette\Application\Routing\Route class. Parameters are specified using &lt; and &gt; and may optionally contain a regular expression to fine tune which URLs may match and a style identifier which allows processing the matched parameters globally before they are passed to the 'match' event handlers. All parameters matched by the route mask are merged with query string parameters and the resulting object is passed to the event handlers as the 'match' event's 'data' property. For example:
 
 ```js
-di.getService('router').getURLRoute('article/&lt;id \d+ #int&gt;[/&lt;action&gt;]')
+di.getService('router').getURLRoute('article/<id \d+ #int>[/<action>]')
     .on('match', function(evt) {
         // evt.data.id is an integer
     });
