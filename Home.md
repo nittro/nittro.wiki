@@ -38,3 +38,4 @@ Here you can find a more thorough documentation on how Nittro works and how it i
   * [[Custom services]]
   * Dialogs
   * Flash Messages
+  * [[Paginator]]
