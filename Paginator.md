@@ -9,7 +9,7 @@ First, you wrap the items in a dynamic snippet container and render the items th
 
 <ul n:snippet="list" class="snippet-container" data-dynamic-mask="snippet--item-\d+" data-dynamic-element="li">
     {foreach $items as $item}
-        <li n:snippet="item-{$item->id}">
+        <li n:snippet="item-$item->id">
             <h4>{$item->name}</h4>
             <!-- ... item listing ... -->
         </li>
