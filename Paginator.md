@@ -73,7 +73,7 @@ It's a good idea to add the regular links for other pages for the sake of search
 
 In some cases it might suit you better to load all the items upon the first page load and only render the items appropriate to the current page in the backend while passing the rest of the items' data to the client side code and leave rendering those items to the Paginator. In that case you don't need the signal handler in your presenter and your items don't need to be dynamic snippets. This is how the code would look in this scenario:
 
-***** Presenter render method
+**Presenter render method:**
 ```php
     ...
     public function renderCategory($p = 1) {
@@ -86,7 +86,7 @@ In some cases it might suit you better to load all the items upon the first page
     ...
 ```
 
-***** Template code:
+**Template code:**
 ```html
 <ul n:snippet="list">
     {foreach $currentItems as $item}
