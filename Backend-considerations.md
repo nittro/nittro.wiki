@@ -1,5 +1,12 @@
 Nittro is written to make things *easier* for you as a developer, not harder. That means that there is very little you need to do on the server side of things to make Nittro work: it should pretty much work out of the box, provided that you invalidate your snippets properly. Nittro will do the rest: load everything via AJAX, apply your snippets to the page, update the browser history, follow redirects, display any flash messages you send along with your requests etc. There is, however, a couple of things I thought I should mention.
 
+### nittro/nette-bridges
+There's a Composer package that defines a couple of Latte macros and a Trait that you can use in your presenters, along with an example BasePresenter to give you an idea of how it is supposed to be used. It deals with some of the topics outlined below and might be a good companion to get you sorted out. Download it [here](https://github.com/nittro/nette-bridges) or install using composer:
+
+```
+composer install nittro/nette-bridges
+```
+
 ### Redirects
 
 Nittro loads any local redirects using AJAX. If you want to prevent this behaviour for some reason, you can send the 'allowAjax' flag set to false in the payload and a full redirect will occur instead.
