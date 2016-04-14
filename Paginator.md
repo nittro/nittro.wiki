@@ -1,135 +1,33 @@
 Why on Earth do we still require our users to click "Next page &raquo;" in our apps in the year 2016 is beyond me. We as developers are perfectly capable of creating a better user experience than that. The Paginator widget is there to make it easy for us.
 
-Basically it loads content as the user scrolls down. No rocket science here. This is how you use it:
+Basically it loads content as the user scrolls down. No rocket science here. There's a couple of options may choose from regarding how the widget gets new items and how it renders them; which option would apply best to your use-case is up to you.
 
-### Option one: dynamic snippets
+### Before you begin
 
-First, you wrap the items in a dynamic snippet container and render the items themselves as dynamic snippets, e.g.:
+As usual with any JavaScript enhancements that you introduce to your page you need to bear in mind that the JS code may break, the user may have disabled JS altogether or the user may in fact be a search engine - your enhancements should be *progressive* in that they should fail gracefully and your site should work without them. In Paginator's case that means you would start with rendering your page as you usually would - you would accept the current page number from the request URL and render the corresponding items' HTML code in your template and you would probably also include some sort of paging controls at the start and end of your page. Only after the Paginator widget is loaded and successfully enabled would you remove the paging controls.
 
-```html
-<h2>Items in category XYZ</h2>
+### Basic setup
 
-<ul n:snippet="list" class="snippet-container" data-dynamic-mask="snippet--item-\d+" data-dynamic-element="li">
-    {foreach $items as $item}
-        <li n:snippet="item-$item->id">
-            <h4>{$item->name}</h4>
-            <!-- ... item listing ... -->
-        </li>
-    {/foreach}
-</ul>
+```js
+var paginator = di.create('paginator', { options: { ... } });
+// don't forget to call paginator.destroy() when the user leaves
+// the page, e.g. in a containing snippet's teardown()
 ```
 
-Next add a signal handler to the underlying presenter and have the signal handler redraw the `list` snippet:
-```php
-    ...
-    public function handleLoadPage($p) {
-        $this->redrawControl('list');
-        $this->payload->postGet = true;
-        $this->payload->url = $this->link('this');
-    }
-    ...
-```
+### Paginator options
 
-And in the render method load the appropriate list of items for the current page:
-```php
-    ...
-    public function renderCategory($p = 1) {
-        $this->template->items = $this->db->getItemsByPage($p);
-        $this->template->page = $p;
-    }
-    ...
-```
+* `container`: The direct DOM parent of the items you wish to page through.
+* `viewport`: The scrollable element within which Paginator should work. Usually this is the whole document, and that's Paginator's default; you can override this with any arbitrary element of your choosing and you can also specify 'auto' to make Paginator search for the closest ancestor of the `container` element which has either `overflow` or `overflow-y` set to `auto` or `scroll`.
+* `currentPage`, `pageSize` and `pageCount` are pretty self-explanatory, I should hope.
+* `margin` is a number in pixels telling Paginator how soon it should start rendering the previous / next page of items. The default is half the `viewport` element's height, and it means that as soon as the top / bottom edge of the `container` element gets closer to the top / bottom edge of the `viewport`, Paginator will start rendering the appropriate content. The default behaviour is usually snappy enough that the user shouldn't notice anything's happening.
+* `items`: An array of raw item data which you can use if you'd rather dump all the items into the page at once instead of loading them using AJAX.
+* `template` and `itemRenderer`: See [[Rendering items|Paginator#rendering-items]] below.
+* `url`: Either a string with the `%page%` placeholder or a function accepting a page number and returning the corresponding URL. This URL is used both for loading additional items (if they haven't been already passed in using the `items` option) and for updating browser history as the user scrolls around.
+* `history`: Boolean indicating whether Paginator should update browser history when the user scrolls from one page to the other. The default is true.
 
-All right, that's the backend covered. And in your frontend code add the following after the dynamic snippet container:
-```html
-<script type="text/javascript">
-_stack.push([
-    function(di, Paginator) {
-        var paginator = null;
+### Loading items
 
-        di.getService('page').getSnippet('snippet--list')
-            .setup(function(elem) {
-                paginator = new Paginator(di.getService('page'), {
-                    container: elem,
-                    items: {link loadPage! p => '%page%'},
-                    currentPage: {$page}
-                });
-            })
-            .teardown(function() {
-                paginator && paginator.destroy();
-                paginator = null;
-            });
-    },
-    {
-        Paginator: 'Nittro.Widgets.Paginator'
-    }
-]);
-</script>
-```
+You have two options to choose from here: Paginator can request additional items on-demand as the user scrolls up and down, or you can dump *all* the items in the page source as JSON data upon the initial load and Paginator will use that instead. Needless to say that the latter option probably works best if you have a reasonably small dataset; but in theory it could work just as well if not better even with larger datasets. The difference in how Paginator is configured for these two scenarios is one line of JS code and ~3 lines of backend code, so you can test both.
 
-It's a good idea to add the regular links for other pages for the sake of search engines and later in the setup method of the snippet hide those links (or at least the links including and after the current page).
-
-### Option two: client-side rendering
-
-In some cases it might suit you better to load all the items upon the first page load and only render the items appropriate to the current page in the backend while passing the rest of the items' data to the client side code and leave rendering those items to the Paginator. In that case you don't need the signal handler in your presenter and your items don't need to be dynamic snippets. This is how the code would look in this scenario:
-
-**Presenter render method:**
-```php
-    ...
-    public function renderCategory($p = 1) {
-        $itemsPerPage = 30;
-        $this->template->items = $this->db->getAllItems();
-        $this->template->currentItems = array_slice($this->template->items, ($p - 1) * $itemsPerPage, $itemsPerPage);
-        $this->template->page = $p;
-
-    }
-    ...
-```
-
-**Template code:**
-```html
-<ul n:snippet="list">
-    {foreach $currentItems as $item}
-        <li>
-            <h4>{$item->title}</h4>
-            <!-- ... item listing ... -->
-        </li>
-    {/foreach}
-</ul>
-
-<template id="item-template">
-    <li>
-        <h4>%title%</h4>
-        <!-- ... item listing ... -->
-    </li>
-</template>
-
-<script type="text/javascript">
-_stack.push([
-    function(di, Paginator) {
-        var paginator = null;
-
-        di.getService('page').getSnippet('snippet--list')
-            .setup(function(elem) {
-                paginator = new Paginator(di.getService('page'), {
-                    container: elem,
-                    items: {$items}, // pass ALL items here
-                    currentPage: {$page},
-                    template: 'item-template' // pass the ID of the template element here
-                });
-            })
-            .teardown(function() {
-                paginator && paginator.destroy();
-                paginator = null;
-            });
-    },
-    {
-        Paginator: 'Nittro.Widgets.Paginator'
-    }
-]);
-</script>
-```
-
-Properties of the items in the template are expanded similarly to parameters in the DI Context, e.g. `%title%` would expand to `$item->title`, `%picture.url%` would expand to `$item->picture->url` and so on. Note also that the `<template>` element isn't supported in some browsers (like for example all versions of MSIE up to and including version 11), so to make this work in a cross-browser manner you'll need some polyfills.
-
-One of the differences in behaviour using this technique is that there are no additional AJAX requests to load more items; on the other hand the history isn't updated as later items get loaded, which might be either good or bad for you.
+### Rendering items
+No matter *how* you choose to pass the data to Paginator, you must also decide *what* data you want to pass and *how* should Paginator use them to render the items. You can either render the items on the backend and pass HTML strings to Paginator; no further processing will be done to the items in that case, but please note that every item must contain exactly one root HTML element. Option two is to pass the items as an array of raw item data and render the HTML on the client-side. If your items don't require any additional logic when rendering, you can use the `template` option to specify a string which will be expanded with the item's data using the `%key%` notation. If you don't want to write a lot of HTML within your JS code, you can specify the item template in your HTML using e.g. the `<template>` element and pass the element's ID as the `itemRenderer` option instead. And lastly if your items require more advanced logic to render you can specify a function as the `itemRenderer` option; the function will be passed the item data and is expected to return either a DOM node or a HTML string.
