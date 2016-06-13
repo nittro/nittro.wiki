@@ -4,7 +4,7 @@ Nittro is written to make things *easier* for you as a developer, not harder. Th
 There's a Composer package that defines a couple of Latte macros and a Trait that you can use in your presenters, along with an example BasePresenter to give you an idea of how it is supposed to be used. It deals with some of the topics outlined below and might be a good companion to get you sorted out. Download it [here](https://github.com/nittro/nette-bridges) or install using composer:
 
 ```
-composer install nittro/nette-bridges
+composer require nittro/nette-bridges
 ```
 
 ### Redirects
