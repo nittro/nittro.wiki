@@ -40,3 +40,5 @@ Here you can find a more thorough documentation on how Nittro works and how it i
   * Dialogs
   * Flash Messages
   * [[Paginator]]
+  * External resources
+      * [[Sample of Nittro usage in a basic datagrid-like setting|https://gist.github.com/jahudka/6626d60d0337025b4185a881f966b5c7]] (showing off dynamic snippets and the FormDialog widget)
