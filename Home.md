@@ -3,6 +3,7 @@ Welcome to the nittro wiki!
 Here you can find a more thorough documentation on how Nittro works and how it is intended to be used. This wiki is currently work-in-progress and will be expanded as my free time allows.
 
   * [[Quick setup]]
+  * [[Compatibility]]
   * [[Building Nittro]]
   * [[Advanced setup]]
   * [[Backend considerations]]
