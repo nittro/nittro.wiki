@@ -5,7 +5,6 @@ As of the release of Nittro 2.0 this wiki is a little outdated. I'll do my best 
   * [[Quick setup]] **2.0**
   * [[Compatibility]] **2.0**
   * [[Building Nittro]] **2.0**
-  * [[Advanced setup]]
   * [[Backend considerations]]
       * [[Redirects|Backend considerations#redirects]]
       * [[Snippet invalidation|Backend considerations#snippet-invalidation]]
