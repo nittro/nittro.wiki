@@ -9,7 +9,7 @@ Once you've somehow obtained a Nittro build you need to place the `nittro.min.*`
 
 ```html
 <link rel="stylesheet" type="text/css" href="path/to/nittro.min.css" />
-<script type="text/javascript" src="path/to/nittro.min.js" async defer></script>
+<script type="application/javascript" src="path/to/nittro.min.js" async defer></script>
 ```
 
 Next, install the Nette Bridges Composer package:
