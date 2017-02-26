@@ -1,12 +1,21 @@
-To get up and running with Nittro in no time, copy the nittro.full.* files from the dist/ directory to somewhere within your document root. Then insert the assets in the &lt;head&gt; section of your layout template:
+### Getting Nittro
+
+The easiest way to obtain a copy of Nittro is to simply download one of the prebuilt packages available from the [Nittro website](https://www.nittro.org/download). Alternatively, if you're a Bower fan, you can get the same prebuilt packages by running the appropriate `bower install nittro-...` command in your project directory (the available Bower packages are also listed at the download site). Later, when you're ready, you can roll your own custom build using either the online builder that is also available at the download site, or even better, build your custom packages locally using either the Gulp or Grunt plugin.
+
+
+### Installing Nittro and integrating it with your Nette application
+
+Once you've somehow obtained a Nittro build you need to place the `nittro.min.*` files somewhere within your document root and link Nittro from your layout template like this:
 
 ```html
-<link rel="stylesheet" type="text/css" href="path/to/nittro.full.css" />
-<script type="text/javascript" src="path/to/nittro.full.js" async defer></script>
+<link rel="stylesheet" type="text/css" href="path/to/nittro.min.css" />
+<script type="text/javascript" src="path/to/nittro.min.js" async defer></script>
 ```
 
-And voilà, you have an AJAX website! Now you can start adding the `ajax` class to your links and forms to enable loading them via AJAX. Next, at the very least, check out the [[Backend considerations]] page to learn more about what you can do on the server-side to make Nittro integrate with your site even better. Or check out the [[Advanced setup]] if you need custom services in your website etc.
+Next, install the Nette Bridges Composer package:
 
-### A note on compatibility
+```
+composer require nittro/nette-bridges
+```
 
-This version of Nittro should be compatible with everything that supports ES5. That's some 96% of browsers currently in use, or everything that isn't IE <= 8. If you need more compatibility, you need to provide the appropriate polyfills yourself.
+This package provides a number of Latte macros which will come in handy later along with a Trait and a base presenter class which uses said Trait to simplify some of the common tasks you'll be dealing with on the server side of things. If you don't need your base presenter class to extend something different than `Nette\Application\UI\Presenter`, you can simply make it extend `Nittro\Bridges\NittroUI\Presenter` instead; alternatively make your base presenter class use the `Nittro\Bridges\NittroUI\PresenterUtils` Trait and take a look at how the Trait is used in the Nittro base presenter to get started. At the very least you should consider which snippets you wish to redraw by default on every request. The default behaviour is to redraw the `content` snippet. If you need to change that, simply call `$this->setDefaultSnippets(['snippet1', 'snippet2', ...]);` from your base presenter's `startup()` method.
