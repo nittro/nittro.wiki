@@ -3,7 +3,7 @@ Welcome to the nittro wiki!
 As of the release of Nittro 2.0 this wiki is a little outdated. I'll do my best to bring it up to date; in the meanwhile all of the chapters listed below that _don't_ have **2.0** after their name should be considered obsolete and at least partly (if not mostly) incorrect. Meanwhile you can take a look at the [demo project](https://github.com/nittro/demo) which takes you through some of the basics, one commit at a time.
 
   * [[Quick setup]] **2.0**
-  * [[Compatibility]]
+  * [[Compatibility]] **2.0**
   * [[Building Nittro]]
   * [[Advanced setup]]
   * [[Backend considerations]]
