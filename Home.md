@@ -1,6 +1,6 @@
 Welcome to the nittro wiki!
 
-Here you can find a more thorough documentation on how Nittro works and how it is intended to be used. This wiki is currently work-in-progress and will be expanded as my free time allows.
+As of the release of Nittro 2.0 this wiki is a little outdated. I'll do my best to bring it up to date; in the meanwhile all of the chapters listed below that _don't_ have **2.0** after their name should be considered obsolete and at least partly (if not mostly) incorrect. Meanwhile you can take a look at the [demo project](https://github.com/nittro/demo) which takes you through some of the basics, one commit at a time.
 
   * [[Quick setup]]
   * [[Compatibility]]
