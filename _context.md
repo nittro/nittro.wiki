@@ -53,6 +53,7 @@ console.log(joe.getName());
 // Extending an existing class works similarly,
 // only now we make use of the optional 'parent' argument:
 var Superhero = _context.extend(Person, function(gender, name, powers) {
+
     // The parent class is available in the extended class
     // under the static property 'Super'. Calling the parent
     // constructor would look like this:
