@@ -97,7 +97,7 @@ The CheckList component is a bit of a pet peeve. It allows your users to toggle 
 
 *NPM:* `nittro-extras-keymap`
 
-Use the KeyMap component to specify custom key bindings for your application or to define contexts for navigation using the Tab key. KeyMap integrates with Confirm (Enter to confirm, Escape to cancel) and more generally Dialogs (for example limiting the scope for navigation using the Tab key to the topmost open dialog).
+Use the KeyMap component to specify custom key bindings for your application or to define contexts for navigation using the Tab key. KeyMap integrates with Confirm (Enter to confirm, Escape to cancel) and more generally Dialogs (for example limiting the scope of navigation using the Tab key to the topmost open dialog).
 
 #### [Storage](https://github.com/nittro/storage)
 
