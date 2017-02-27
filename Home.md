@@ -22,7 +22,7 @@ As of the release of Nittro 2.0 this wiki is a little outdated. I'll do my best 
       * [[Redirects|Backend considerations#redirects]]
       * [[Snippet invalidation|Backend considerations#snippet-invalidation]]
       * [[Flash messages|Backend considerations#flash-messages]]
-  * [[_context]]
+  * [[_context]] **2.0**
       * [[OOP|_context#oop]]
       * [[Namespace management|_context#namespace-management]]
       * [[Loading resources|_context#loading-resources]]
