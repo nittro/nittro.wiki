@@ -91,7 +91,7 @@ Don't make your users click through 40 pages of products in search of that aweso
 
 *NPM:* `nittro-extras-checklist`
 
-The CheckList component is a bit of a pet peeve. It allows your users to toggle consecutive checkboxes by dragging from the first to the last. How will the user _know_ to do that, you may ask? Well, that is up to you, but I can assure you, once they find out about it, they'll never want to go back. Just see for yourself - if you work with Photoshop, you can toggle layer visibility by dragging from the first layer's "eye" icon to the next. Try it before you read your morning mail, then open up your Gmail inbox and try going back to having to check *every* *single* *box* to get rid of all that SPAM. It's quite infuriating.
+The CheckList component is a bit of a pet peeve. It allows your users to toggle consecutive checkboxes by dragging from the first to the last. How will the user _know_ to do that, you may ask? Well, that is up to you, but I can assure you, once they find out about it, they'll never want to go back. Just see for yourself - if you work with Photoshop, you can toggle layer visibility by dragging from the first layer's "eye" icon to the next. Try it before you read your morning mail, then open up your Gmail inbox and try going back to having to *manually* check *every* *single* *box* *one* *by* *one* to get rid of all that SPAM. It's quite infuriating.
 
 #### [KeyMap](https://github.com/nittro/keymap)
 
