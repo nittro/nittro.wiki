@@ -5,6 +5,19 @@ As of the release of Nittro 2.0 this wiki is a little outdated. I'll do my best 
   * [[Quick setup]] **2.0**
   * [[Compatibility]] **2.0**
   * [[Building Nittro]] **2.0**
+  * [[Nittro packages]]
+
+### Basic options and widgets
+
+  * [[Bootstrap options]]
+  * [[Page transitions]]
+  * [[Form validation]]
+  * [[Flash messages]]
+  * [[Confirm]]
+  * [[Dialogs]]
+
+### Advanced and / or outdated stuff
+
   * [[Backend considerations]]
       * [[Redirects|Backend considerations#redirects]]
       * [[Snippet invalidation|Backend considerations#snippet-invalidation]]
