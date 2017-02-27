@@ -5,7 +5,7 @@ As of the release of Nittro 2.0 this wiki is a little outdated. I'll do my best 
   * [[Quick setup]] **2.0**
   * [[Compatibility]] **2.0**
   * [[Building Nittro]] **2.0**
-  * [[Nittro packages]]
+  * [[Nittro packages]] **2.0**
 
 ### Basic options and widgets
 
