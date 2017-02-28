@@ -27,7 +27,7 @@ Flashes are automatically dismissed by Nittro after a timeout. The timeout is co
 
 ### Floating messages
 
-In some scenarios you might prefer a variant of flash messages called the "floating" flash messages. These look a bit like Bootstrap's Tooltips: a balloon with a small arrow next to the element the message pertains to. Floating flashes are useful in scenarios where responding to a non-AJAX request would result in a different kind of feedback being provided to the user but a simple message is enough when handling an AJAX request.
+In some scenarios you might prefer a variant of flash messages called "floating" flash messages. These look a bit like Bootstrap's Tooltips: a balloon with a small arrow next to the element the message pertains to. Floating flashes are useful in scenarios where responding to a non-AJAX request would result in a different kind of feedback being provided to the user but a simple message is enough when handling an AJAX request.
 
 An example could be an e-shop with the usual shopping cart widget in the top right corner: when the user adds an item to the cart, it might be enough to update the total cost of items in the cart and display an unobtrusive message informing the user that the action was successful and let them continue their shopping without further ado.
 
