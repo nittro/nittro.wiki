@@ -11,7 +11,7 @@ As of the release of Nittro 2.0 this wiki is a little outdated. I'll do my best 
 
   * [[Controlling Nittro behaviour]] **2.0**
   * [[Page transitions]] **2.0**
-  * [[Form validation]]
+  * [[Form validation]] **2.0**
   * [[Flash messages]]
   * [[Confirm]]
   * [[Dialogs]]
