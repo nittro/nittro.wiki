@@ -9,7 +9,7 @@ As of the release of Nittro 2.0 this wiki is a little outdated. I'll do my best 
 
 ### Basic options and widgets
 
-  * [[Bootstrap options]]
+  * [[Controlling Nittro behaviour]]
   * [[Page transitions]]
   * [[Form validation]]
   * [[Flash messages]]
