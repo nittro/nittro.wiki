@@ -1,7 +1,9 @@
 Remember this line of code from the Nette Sandbox layout template?
 
 ```latte
-<div n:foreach="$flashes as $flash" n:class="alert, 'alert-' . $flash->type">{$flash->message}</div>
+<div n:foreach="$flashes as $flash" n:class="alert, 'alert-' . $flash->type">
+    {$flash->message}
+</div>
 ```
 
 This is the standard way to deal with flash messages in a traditional Nette application. When you start adding AJAX support to your app, you might be tempted to just wrap this code in a snippet and be done with it; but this presents several drawbacks:
