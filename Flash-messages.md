@@ -19,9 +19,11 @@ But, as a matter of fact, you **should** care - the user experience in AJAX vs. 
 <ul n:flashes></ul>
 ```
 
-That's all! You've just improved your users' experience using _shorter_ code than you did before. How neat is that?
+That's all! You've just improved your users' experience using _shorter_ code than you had before. How neat is that?
 
 Optionally you can add the `data-flash-classes` attribute to the element `n:flashes` is applied to and Nittro will, predictably, add any classes specified that way to your messages (both rendered on the server and displayed by Nittro). Furthermore you can use the `%type%` placeholder within the class list which will be replaced with the message's type.
+
+Flashes are automatically dismissed by Nittro after a timeout. The timeout is computed from the message length and it is only started after the user has interacted with the page since the message was displayed, so your users shouldn't miss important messages just because they left to grab a coffee while that ridiculously large PDF was uploading to your site. Messages rendered on the server are dismissed as well, of course.
 
 ### Floating messages
 
