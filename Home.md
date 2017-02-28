@@ -10,7 +10,7 @@ As of the release of Nittro 2.0 this wiki is a little outdated. I'll do my best 
 ### Basic options and widgets
 
   * [[Controlling Nittro behaviour]] **2.0**
-  * [[Page transitions]]
+  * [[Page transitions]] **2.0**
   * [[Form validation]]
   * [[Flash messages]]
   * [[Confirm]]
