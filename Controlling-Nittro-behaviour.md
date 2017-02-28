@@ -31,3 +31,67 @@ params:
 * `csp`: Whether or not to enable automatic Content Security Policy handling for inline scripts. Note that this will only work if the first `<script>` tag in the document has the `nonce` attribute set (in fact the default behaviour is to _detect_ whether or not to enable CSP handling _based_ on the presence of the `nonce` attribute on the first `<script>` tag in the document).
 * `transitions.defaultSelector`: This option tells Nittro which element(s) to apply transitions to during an AJAX request if the originating link or form didn't specify something else using the `data-transition` attribute.
 * `i18n`: Allows you to specify different messages to display to the user in the event of an AJAX error.
+
+
+
+### Forms
+
+#### Default configuration
+
+```neon
+params:
+    forms:
+        validateMimeType: true
+```
+
+* `validateMimeType`: Whether or not to enable client-side MIME type validation. Beware that browsers tend to be *quite* inconsistent in how they handle files' MIME types, so this is usually only useful for files of _really_ common types like images or PDF documents; on the other hand, how often do your applications specifically require that the user uploads, say, a CSS stylesheet?
+
+
+
+### Flashes
+
+#### Default configuration
+
+```neon
+params:
+    flashes:
+        layer: null
+        classes: null
+        positioner:
+            defaultOrder: 'above,rightOf,below,leftOf'
+            margin: 20
+```
+
+* `layer`: The HTML ID of a DOM element all flash messages are appended to. The default element is `document.body`.
+* `classes`: A string of classes separated by spaces to add to flash messages. The `%type%` placeholder will be replaced with the message type.
+* `positioner.defaultOrder` and `positioner.margin`: Allows you to change the order in which floating flash message placement is attempted and the minimal margin from viewport edges; this probably sounds a bit cryptic, but know that this will be discussed at greater length once I get around to writing a dedicated page about flashes.
+
+
+
+### Dialogs
+
+#### Default configuration
+
+```neon
+params:
+    dialogs:
+        baseZ: 1000
+```
+
+* `baseZ`: The base Z-index for the dialog manager. The first open dialog will have a Z-index of `baseZ`, if another is open on top of it, it will have `baseZ + 1` and so on.
+
+
+
+### Confirm
+
+#### Default configuration
+
+```neon
+params:
+    confirm:
+        prompt: "Are you sure?"
+        confirm: "Yes"
+        cancel: "No"
+```
+
+* I believe these are pretty self-explanatory.
