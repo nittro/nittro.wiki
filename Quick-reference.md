@@ -26,9 +26,13 @@ Add `data-transition="false"` to the link or form in question.
 
 Render the messages in your templates using `<ul n:flashes></ul>`. Don't wrap them in snippets. Style them using the `nittro-flash` and `nittro-flash-<type>` classes.
 
+**Note:** You need to install the Nittro macros provided by `nittro/nette-bridges` for this to work.
+
 ### How do I make form validation work?
 
 Render validation messages in your templates using `<ul n:formErrors></ul>` for the form's own validation errors and `<ul n:errors="field"></ul>` for the form's fields.
+
+**Note:** You need to install the Nittro macros provided by `nittro/nette-bridges` for this to work.
 
 ### How do I ask for confirmation before performing an action?
 
