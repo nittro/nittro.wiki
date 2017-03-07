@@ -6,6 +6,10 @@ Add `data-ajax="false"` to the link or form in question.
 
 Add `data-history="false"` to the link or form in question.
 
+### How do I track pages loaded using AJAX in Google Analytics?
+
+Just include the usual GA tracking snippet in your layout template and Nittro will do the rest. Magic! :-)
+
 ### How do I add an animation to show content is being loaded?
 
 Add the class `nittro-transition-auto` and either `nittro-transition-fade`, `nittro-transition-slide`, `nittro-transition-dim` or `nittro-transition-bar` to the element (or elements) you wish to animate.
@@ -36,8 +40,8 @@ Render validation messages in your templates using `<ul n:formErrors></ul>` for 
 
 ### How do I ask for confirmation before performing an action?
 
-Use either the `nittro-full` pre-built package or a custom build that includes the Confirm component. Add `data-prompt="Are you sure?"` and optionally `data-confirm="Yes"` and `data-cancel="No"` to the link or form that should ask the user's blessing before being loaded. Style using the `nittro-dialog`, `nittro-dialog-confirm`, `nittro-dialog-content`, `nittro-dialog-buttons`, `nittro-dialog-button` and `nittro-dialog-button-text` classes.
+Use either the `nittro-full` pre-built package or a custom build that includes the Page and Confirm components. Add `data-prompt="Are you sure?"` and optionally `data-confirm="Yes"` and `data-cancel="No"` to the link or form that should ask the user's blessing before being loaded. Style using the `nittro-dialog`, `nittro-dialog-confirm`, `nittro-dialog-content`, `nittro-dialog-buttons`, `nittro-dialog-button` and `nittro-dialog-button-text` classes.
 
 ### How do I display a snippet loaded by a specific link or form in a modal dialog?
 
-Use either the `nittro-full` pre-built package or a custom build that includes the Dialogs component. Add `data-dialog="id-of-snippet"` to the link or form in question. Unless you know what you're doing, add `data-history="false"` and `data-transition="false"` as well. In the template that renders the content you want to display in a dialog add `data-action="cancel"` to any links or buttons that should close the dialog _instead_ of being loaded. (Links and buttons within the dialog that _don't_ have `data-action="cancel"` will close the dialog _in addition_ to being loaded.)
+Use either the `nittro-full` pre-built package or a custom build that includes the Page and Dialogs components. Add `data-dialog="id-of-snippet"` to the link or form in question. Unless you know what you're doing, add `data-history="false"` and `data-transition="false"` as well. In the template that renders the content you want to display in a dialog add `data-action="cancel"` to any links or buttons that should close the dialog _instead_ of being loaded. (Links and buttons within the dialog that _don't_ have `data-action="cancel"` will close the dialog _in addition_ to being loaded.)
