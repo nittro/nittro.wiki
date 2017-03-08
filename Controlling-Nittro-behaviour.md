@@ -13,7 +13,6 @@ params:
     page:
         whitelistHistory: false
         whitelistLinks: false
-        whitelistForms: false ; only if the Forms component is present
         whitelistRedirects: false
         allowOrigins: null
         csp: null
@@ -25,7 +24,7 @@ params:
 ```
 
 * `whitelistHistory`: If set to `true` the Page service will only create new history entries when the link or form that was clicked or submitted has the `data-history="true"` attribute set. Similarly when `false` you can prevent a link or form from creating a history entry by providing the `data-history="false"` attribute.
-* `whitelistLinks` and `whitelistForms`: These control whether links and forms are loaded / submitted using AJAX by default. A value of `true` will result in Nittro loading only elements with `data-ajax="true"`, and conversely, a value of `false` will tell Nittro to process all elements except those with `data-ajax="false"`.
+* `whitelistLinks`: These control whether links and forms are loaded / submitted using AJAX by default. A value of `true` will result in Nittro loading only elements with `data-ajax="true"`, and conversely, a value of `false` will tell Nittro to process all elements except those with `data-ajax="false"`.
 * `whitelistRedirects`: You've got the gist by now, hopefully - this option controls how redirects received in the payload from the server are handled. The default value of `false` will attempt to follow all local redirects using AJAX, while `true` will force a full page reload. Unlike the previous options this one can be overridden by the `allowAjax` parameter **in the response payload**. The PresenterUtils Trait from the `nittro/nette-bridges` Composer package provides the shortcut methods `$presenter->allowAjax()` and `$presenter->disallowAjax()` for your convenience.
 * `allowOrigins`: An Array or a comma-separated string listing additional origins (`protocol://host[:port]`) to enable AJAX for. Note that for this to work the responses from these origins must include the appropriate `Access-Control-Allow-Origin` headers.
 * `csp`: Whether or not to enable automatic Content Security Policy handling for inline scripts. Note that this will only work if the first `<script>` tag in the document has the `nonce` attribute set (in fact the default behaviour is to _detect_ whether or not to enable CSP handling _based_ on the presence of the `nonce` attribute on the first `<script>` tag in the document).
@@ -41,11 +40,12 @@ params:
 ```neon
 params:
     forms:
-        validateMimeType: true
+        whitelistForms: false
+        autoResetForms: true
 ```
 
-* `validateMimeType`: Whether or not to enable client-side MIME type validation. Beware that browsers tend to be *quite* inconsistent in how they handle files' MIME types, so this is usually only useful for files of _really_ common types like images or PDF documents; on the other hand, how often do your applications specifically require that the user uploads, say, a CSS stylesheet?
-
+* `whitelistForms`: This is the same thing as the Page component's `whitelistLinks` setting, except for forms.
+* `autoResetForms`: Whether to reset forms after they have been successfully submitted. This can be overridden for specific forms using the `data-reset` attribute.
 
 
 ### Flashes
