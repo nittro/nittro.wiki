@@ -1,3 +1,5 @@
+## AJAX
+
 ### How do I disable loading a specific link / form using AJAX?
 
 Add `data-ajax="false"` to the link or form in question.
@@ -9,6 +11,8 @@ Add `data-history="false"` to the link or form in question.
 ### How do I track pages loaded using AJAX in Google Analytics?
 
 Just include the usual GA tracking snippet in your layout template and Nittro will do the rest. Magic! :-)
+
+## Transitions
 
 ### How do I add an animation to show content is being loaded?
 
@@ -26,17 +30,27 @@ Add `data-transition="#some-other-element"` to the link or form in question.
 
 Add `data-transition="false"` to the link or form in question.
 
+## Flash messages
+
 ### How do I make flash messages work?
 
 Render the messages in your templates using `<ul n:flashes></ul>`. Don't wrap them in snippets. Style them using the `nittro-flash` and `nittro-flash-<type>` classes.
 
 **Note:** You need to install the Nittro macros provided by `nittro/nette-bridges` for this to work.
 
+## Forms
+
 ### How do I make form validation work?
 
 Render validation messages in your templates using `<ul n:formErrors></ul>` for the form's own validation errors and `<ul n:errors="field"></ul>` for the form's fields.
 
 **Note:** You need to install the Nittro macros provided by `nittro/nette-bridges` for this to work.
+
+### How do I prevent a form from being reset after submit?
+
+Add `data-reset="false"` to the form in question.
+
+## Dialogs
 
 ### How do I ask for confirmation before performing an action?
 
