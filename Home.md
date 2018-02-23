@@ -27,7 +27,7 @@ As of the release of Nittro 2.0 this wiki is a little outdated. I'll do my best 
       * [[OOP|_context#oop]]
       * [[Namespace management|_context#namespace-management]]
       * [[Loading resources|_context#loading-resources]]
-  * [[_stack]]
+  * [[_stack]] **2.0**
   * [[Dependency Injection & Bootstrap]]
       * [[Nittro.DI.Container|Dependency Injection & Bootstrap#nittrodicontainer]]
       * [[Nittro.DI.Context|Dependency Injection & Bootstrap#nittrodicontext]]
