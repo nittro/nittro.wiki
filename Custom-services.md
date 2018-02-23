@@ -60,4 +60,4 @@ var options = {
 };
 ```
 
-The `!` at the end of the declaration means "run automatically", otherwise the service wouldn't get automatically created at the first page load (Nittro is just sooo _lazy_).
+The online builder uses the NEON syntax for the bootstrap options, but the semantics are just the same. The `!` at the end of the declaration means "run automatically", otherwise the service wouldn't get automatically created at the first page load (Nittro is just sooo _lazy_).
