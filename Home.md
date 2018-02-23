@@ -50,7 +50,7 @@ As of the release of Nittro 2.0 this wiki is a little outdated. I'll do my best 
       * [[DateTime|Utils#utilsdatetime]]
       * [[DateInterval|Utils#utilsdateinterval]]
       * [[Date* localisation|Utils#utilsdate-localisation]]
-  * [[Custom services]]
+  * [[Custom services]] **2.0**
   * Dialogs
   * Flash Messages
   * [[Paginator]]
