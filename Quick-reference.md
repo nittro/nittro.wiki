@@ -30,6 +30,28 @@ Add `data-transition="#some-other-element"` to the link or form in question.
 
 Add `data-transition="false"` to the link or form in question.
 
+## Scrolling
+
+### How do I make Nittro scroll the top when the user navigates to a different page?
+
+You don't. Nittro will automatically scroll up to the topmost updated snippet if not otherwise instructed.
+
+### Okay, how do I make Nittro ignore a specific snippet when considering where to scroll to?
+
+Add `data-scroll-ignore="true"` to any snippets you wish to ignore when scrolling up.
+
+### How do I make Nittro always scroll to a given element?
+
+Set the `page.scroll.target` parameter in the `bootstrap` section of your custom build configuration to a selector pointing to your desired element.
+
+### How do I stop autoscrolling altogether?
+
+Set the `page.scroll.target` parameter in the `bootstrap` section of your custom build configuration to `false`.
+
+### How do I set the margin above the snippet that Nittro scrolls to?
+
+Use the `page.scroll.margin` parameter in the `bootstrap` section of your custom build configuration.
+
 ## Flash messages
 
 ### How do I make flash messages work?
@@ -58,4 +80,6 @@ Use either the `nittro-full` pre-built package or a custom build that includes t
 
 ### How do I display a snippet loaded by a specific link or form in a modal dialog?
 
-Use either the `nittro-full` pre-built package or a custom build that includes the Page and Dialogs components. Add `data-dialog="id-of-snippet"` to the link or form in question. Unless you know what you're doing, add `data-history="false"` and `data-transition="false"` as well. In the template that renders the content you want to display in a dialog add `data-action="cancel"` to any links or buttons that should close the dialog _instead_ of being loaded. (Links and buttons within the dialog that _don't_ have `data-action="cancel"` will close the dialog _in addition_ to being loaded.)
+Use either the `nittro-full` pre-built package or a custom build that includes the Page and Dialogs components. Add `n:dialog="<name>:<snippet>"` to the link or form in question. In the template that renders the content you want to display in a dialog add `data-action="cancel"` to any links or buttons that should close the dialog _instead_ of being loaded. (Links and buttons within the dialog that _don't_ have `data-action="cancel"` will close the dialog _in addition_ to being loaded.)
+
+**Note:** You need to install the Nittro macros provided by `nittro/nette-bridges` for this to work.
