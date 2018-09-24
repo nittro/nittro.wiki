@@ -34,6 +34,11 @@ params:
         i18n:
             connectionError: '...'
             unknownError: '...'
+        scroll:
+            target: null
+            margin: 30
+            scrollDown: false
+            duration: 500
 ```
 
 * `whitelistHistory`: If set to `true` the Page service will only create new history entries when the link or form that was clicked or submitted has the `data-history="true"` attribute set. Similarly when `false` you can prevent a link or form from creating a history entry by providing the `data-history="false"` attribute.
@@ -42,7 +47,10 @@ params:
 * `csp`: Whether or not to enable automatic Content Security Policy handling for inline scripts. Note that this will only work if the first `<script>` tag in the document has the `nonce` attribute set (in fact the default behaviour is to _detect_ whether or not to enable CSP handling _based_ on the presence of the `nonce` attribute on the first `<script>` tag in the document).
 * `transitions.defaultSelector`: This option tells Nittro which element(s) to apply transitions to during an AJAX request if the originating link or form didn't specify something else using the `data-transition` attribute.
 * `i18n`: Allows you to specify different messages to display to the user in the event of an AJAX error.
-
+* `scroll.target`: Controls automatic scrolling to updated content upon page navigation. The default (`null`) means to look for the topmost updated snippet. You can also specify a selector to always scroll to a fixed element, or an integer to always scroll to a fixed offset, or `false` to disable automatic scrolling altogether.
+* `scroll.margin`: Controls how far should Nittro scroll above the target element.
+* `scroll.scrollDown`: Scroll to the target element even if it means scrolling down (by default Nittro only scrolls down when the user moves back / forward through browsing history).
+* `scroll.duration`: Controls how long an automatic scroll should take, in milliseconds.
 
 
 ### Forms
@@ -88,9 +96,13 @@ params:
 params:
     dialogs:
         baseZ: 1000
+        whitelistHistory: true
+        disableDefaultTransitions: true
 ```
 
 * `baseZ`: The base Z-index for the dialog manager. The first open dialog will have a Z-index of `baseZ`, if another is open on top of it, it will have `baseZ + 1` and so on.
+* `whitelistHistory`: When set to `true`, opening a dialog using the `data-dialog` attribute (usually through the `n:dialog` macro) will not add the dialog's URL to the browsing history unless explicitly overridden using `data-history="true"` or the `context.history` option of `Page.open()`. This has the same effect as if every link or form with the `data-dialog` attribute also had `data-history="false"`, which is usually what you want with dialogs.
+* `disableDefaultTransitions`: When set to `true`, no default transitions will take place when a dialog is opened using `data-dialog` unless explicitly overridden using the `data-transition="#selector"` attribute. This has the same effect as if every link with the `data-dialog` attribute also had `data-transition="false"`, which is usually what you want with dialogs.
 
 
 
