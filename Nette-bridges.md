@@ -61,7 +61,7 @@ Outputs the HTML ID of the specified form input. Same rules for `<input name>` a
 ### `{form.id[ <form name>]}`
 Outputs the HTML ID of the specified form. To use outside the form itself provide the `<form name>` parameter.
 
-### `n:dialog="..."`, `n:dialog.form="...", `n:dialog.iframe="..."`
+### `n:dialog="..."`, `n:dialog.form="..."`, `n:dialog.iframe="..."`
 Use on links and forms to display content using a Nittro Dialog. The `n:dialog.form` macro enhances the behaviour of dialogs which contain forms; the `n:dialog.iframe` macro loads the referenced content in an iframe instead of inline in the current document. The arguments to this macro are formally:
 ```
 [ <ref @self|@current>:keep, ] <name>[:<source>] [, <option1 => value1, option2 => value2, ...>]
