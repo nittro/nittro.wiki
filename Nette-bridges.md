@@ -2,7 +2,7 @@ The `nittro/nette-bridges` Composer package provides a DI Extension which will a
 
 ## Installation
 Get the package:
- - **Nette ^2.4 stable**:
+ - **Nette 2.4 stable**:
    ```bash
    composer require nittro/nette-bridges
    ```
