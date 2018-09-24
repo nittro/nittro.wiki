@@ -8,7 +8,7 @@ Get the package:
    ```
  - **Nette 3.0 alpha and up** (needs `minimum-stability: dev` in `composer.json`):
    ```bash
-   composer require nittro/nette-bridges:2.1
+   composer require nittro/nette-bridges:^2.1
    ```
 
 Next, add `Nittro\Bridges\NittroDI\NittroExtension` to the `extensions` section in your application config file.
