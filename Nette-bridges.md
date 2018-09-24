@@ -49,7 +49,7 @@ Marks the element as a dynamic snippet container. If the element already has a `
 </ul>
 ```
 
-### `{errors <input name>}, `n:errors="<input name>"`
+### `{errors <input name>}`, `n:errors="<input name>"`
 Renders server-side validation errors of the specified form element in a manner which will allow client-side validation errors to be rendered the same way. To render errors of a composite input (such as a radio list) use the same syntax as with the `n:name` or `{input}` macros - `{errors myInput:}` or `{errors myInput:myOption1}`. To render errors outside the form element prefix the input name with the form name followed by a dash (`-`), same as you would when calling `getComponent()` to access the input from the form's container.
 
 ### `{errors.form[ <form name>]}`, `n:errors.form[="<form name>"]`
