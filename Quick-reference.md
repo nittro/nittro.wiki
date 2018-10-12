@@ -52,7 +52,7 @@ Set the `page.scroll.target` parameter in the `bootstrap` section of your custom
 
 Use the `page.scroll.margin` parameter in the `bootstrap` section of your custom build configuration.
 
-## How to set scroll target on specific element?
+### How to set scroll target on specific element?
 
 Add `data-scroll-to="..."` (null | integer | selector)  attribute with requested value to any link.
 
