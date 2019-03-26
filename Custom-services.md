@@ -15,23 +15,29 @@ _context.invoke('App.Services', function(DOM) {
     // _context.extend would be the parent class, but it's
     // been omitted here. The second argument is the constructor
     // and the third is a map of the class's methods.
-    var LightboxHelper = _context.extend(function(page) {
+    var LightboxHelper = _context.extend(function(snippetManager) {
 
         // This is a convention for keeping "private" data
         // of a class, since JavaScript doesn't have private
         // or protected properties.
         this._ = {
-            page: page
+            snippetManager: snippetManager
         };
 
-        this._.page.on('update', this._handleUpdate.bind(this));
+        this._.snippetManager.on('after-update', this._handleUpdate.bind(this));
 
     }, {
         _handleUpdate: function() {
-            DOM.getByClassName('lightbox').forEach(this._initLink.bind(this));
+            DOM.getByClassName('lightbox')
+                .filter(function(elem) { return !DOM.getData(elem, 'lightbox-initialised'); })
+                .forEach(this._initLink.bind(this));
         },
 
         _initLink: function(elem) {
+            // This is to prevent initialising the element again
+            // if it stays in the page longer than till the next update
+            DOM.setData(elem, 'lightbox-initialised', true);
+
             $(elem).on('click', function(evt) {
                 evt.preventDefault();
                 $.fancybox.open(this.href);
