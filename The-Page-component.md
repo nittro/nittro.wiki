@@ -56,9 +56,9 @@ di.getService('page').getSnippet('snippet--content')
 ### Dynamic snippets
 Nittro has advanced support for dynamic snippets. Not only can dynamic snippets be added and / or removed to a container, but they can also be sorted using complex sorting criteria.
 
-All dynamic snippet containers at a bare minimum need to have the `snippet-container` class and the `data-dynamic-mask` attribute. The dynamic mask is a regexp which should match the dynamic snippet IDs. Example:
+All dynamic snippet containers at a bare minimum need to have the `nittro-snippet-container` class and the `data-dynamic-mask` attribute. The dynamic mask is a regexp which should match the dynamic snippet IDs. Example:
 ```html
-<ul n:snippet="list" class="snippet-container" data-dynamic-mask="snippet--item-\d+">
+<ul n:snippet="list" class="nittro-snippet-container" data-dynamic-mask="snippet--item-\d+">
     {foreach $items as $item}
         <li n:snippet="item-$item->id">{$item->name}</li>
     {/foreach}
